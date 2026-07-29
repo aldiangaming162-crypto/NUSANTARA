@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALDIAN DEV CENTER - Roblox Garuda Nusantara</title>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #030306; }
+    ::-webkit-scrollbar-thumb { background: #ef4444; border-radius: 3px; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+    .editable-active { border: 2px dashed #ef4444 !important; cursor: pointer; position: relative; }
+    .editable-active::after {
+      content: 'Klik untuk Edit'; position: absolute; top: -24px; right: 0;
+      background: #ef4444; color: white; font-size: 8px; font-weight: 800;
+      padding: 2px 6px; border-radius: 3px; text-transform: uppercase;
+      letter-spacing: 1px; z-index: 30; pointer-events: none;
+    }
+
+    .scanlines { background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%); background-size: 100% 4px; }
+    .crt-glow { text-shadow: 0 0 8px rgba(239, 68, 68, 0.75), 0 0 2px rgba(239, 68, 68, 1); }
+    .crt-glow-green { text-shadow: 0 0 8px rgba(16, 185, 129, 0.75), 0 0 2px rgba(16, 185, 129, 1); }
+    @keyframes crt-flicker { 0% { opacity: 0.96; } 50% { opacity: 1; } 100% { opacity: 0.97; } }
+    .crt-monitor { animation: crt-flicker 0.18s infinite; }
+
+    /* ====== BACKGROUND JPG (GANTI URL DI BAWAH DENGAN GAMBAR KAMU) ====== */
+    body.site-bg {
+      background-image:
+        linear-gradient(rgba(3,3,6,0.88), rgba(3,3,6,0.94)),
+        url('https://i.ibb.co.com/KjNRQvKf/Chat-GPT-Image-9-Jul-2026-12-18-34.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    /* ====== FILE UPLOAD DROPZONE ====== */
+    .dropzone {
+      border: 2px dashed #1c1c2f;
+      border-radius: 0.75rem;
+      background: #030306;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: #ef4444;
+      background: #0b0b14;
+    }
+    .upload-progress-bar {
+      height: 6px;
+      background: #1c1c2f;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .upload-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+      transition: width .15s ease;
+    }
+
+    /* ====== SISTEM MULTI-HALAMAN ======
+       Semua "halaman" (.app-page) disembunyikan secara default,
+       cuma yang punya class .active yang ditampilkan.
+       Header & Footer tetap tampil di semua halaman (di luar .app-page). */
+    .app-page { display: none; min-height: 60vh; }
+    .app-page.active { display: block; }
+
+    .navlink-active { color: #ffffff !important; }
+    .navlink-inactive { color: #a1a1aa; }
+  </style>
+</head>
+<body class="site-bg min-h-screen text-[#cbd5e1] font-sans relative overflow-x-hidden selection:bg-red-600 selection:text-white">
+
+<div class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-red-950/15 rounded-full blur-[180px] pointer-events-none"></div>
+<div class="absolute top-[40vh] left-10 w-[500px] h-[500px] bg-yellow-950/5 rounded-full blur-[200px] pointer-events-none"></div>
+<div class="absolute bottom-20 right-10 w-[600px] h-[600px] bg-red-900/10 rounded-full blur-[220px] pointer-events-none"></div>
+
+<!-- Mesh Grid overlay -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+
+<!-- ======================= HEADER (SHARED DI SEMUA HALAMAN) ======================= -->
+<header class="sticky top-0 z-40 backdrop-blur-xl bg-[#030306]/85 border-b border-[#11111a] px-6 lg:px-12 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div id="logoHome" class="flex items-center space-x-3.5 group cursor-pointer" title="Double click logo untuk backdoor terminal">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center font-bold text-white shadow-lg shadow-red-600/35 transition-transform group-hover:scale-105 duration-300">
+        🦅
+      </div>
+      <div>
+        <h1 class="text-sm font-black tracking-widest text-white uppercase flex items-center gap-1.5">
+          ALDIAN DEV CENTER
+        </h1>
+        <p class="text-[9px] text-[#71717a] font-bold tracking-widest uppercase">ROBLOX GARUDA NUSANTARA</p>
+      </div>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-5 text-[10px] font-bold tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap max-w-[600px]" style="scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;" onwheel="event.preventDefault(); event.stopPropagation(); this.scrollLeft += event.deltaY;">
+      <a href="#" onclick="return navToPage(event, 'assets')" id="navlink-assets" class="navlink-inactive hover:text-white transition-all uppercase">ROBLOX FREE ASSETS</a>
+      <a href="#" onclick="return navToPage(event, 'maps')" id="navlink-maps" class="navlink-inactive hover:text-white transition-all uppercase">SHARE MAP ROBLOX</a>
+      <a href="#" onclick="return navToPage(event, 'robloxcommunity')" id="navlink-robloxcommunity" class="navlink-inactive hover:text-white transition-all uppercase">KOMUNITAS ROBLOX</a>
+      <a href="#" onclick="return navToPage(event, 'discord')" id="navlink-discord" class="navlink-inactive hover:text-white transition-all uppercase">JOIN_KOMUNITAS DISCORD</a>
+      <a href="#" onclick="return navToPage(event, 'tutorial')" id="navlink-tutorial" class="navlink-inactive hover:text-white transition-all uppercase">VIDEO TUTORIAL</a>
+      <a href="#" onclick="return navToPage(event, 'infodev')" id="navlink-infodev" class="navlink-inactive hover:text-white transition-all uppercase">INFO DEVELOPER</a>
+      <a href="#" onclick="return navToPage(event, 'videos')" id="navlink-videos" class="navlink-inactive hover:text-white transition-all uppercase">GALERI VIDEO DAN LAGU</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+      <span class="hidden md:flex items-center space-x-2 text-[10px] bg-[#091e14] border border-[#10b981]/30 text-[#10b981] py-1 px-3.5 rounded-full font-black tracking-widest">
+        <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+        <span>SYSTEM ONLINE</span>
+      </span>
+
+      <!-- Dynamic User Auth Container matching Cuplikan layar 2026-07-08 130255.png and 130317.png -->
+      <div id="auth-header-container" class="flex items-center gap-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= HALAMAN: HOME ======================= -->
+<div id="page-home" class="app-page active">
+  <!-- Hero Section -->
+  <section class="relative px-6 lg:px-12 pt-12 pb-16 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Hero Left Side -->
+      <div class="lg:col-span-7 space-y-8">
+        <div class="inline-flex items-center gap-2 bg-[#09090f] border border-[#1a1a2e] text-[10px] px-4 py-2 rounded-lg font-black tracking-widest uppercase">
+          <i class="fa-solid fa-wand-magic-sparkles text-yellow-500 animate-pulse"></i>
+          <span>GARUDA NEOSANTARA DEV CENTER</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Editable Title -->
+          <div id="heroTitle-container" class="relative inline-block transition-all duration-300">
+            <h2 id="heroTitle-text" class="text-5xl sm:text-6xl lg:text-7.5xl font-black text-white tracking-tighter leading-none uppercase">ALDIAN DEV CENTER</h2>
+          </div>
+
+          <!-- Editable Subtitle -->
+          <div id="heroSubtitle-container" class="relative inline-block transition-all duration-300">
+            <h3 id="heroSubtitle-text" class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-amber-400 to-red-600 tracking-widest uppercase">ROBLOX GARUDA INDONESIA</h3>
+          </div>
+        </div>
+
+        <!-- Editable Description -->
+        <div id="heroDesc-container" class="relative block transition-all duration-300">
+          <p id="heroDesc-text" class="text-sm text-[#a1a1aa] leading-relaxed max-w-2xl font-medium">Selamat datang di NEOSANTARA DEV CENTER - style hub resources gratis terbesar untuk kreator Roblox Indonesia. Dapatkan akses bebas ke koleksi model 3D Nusantara, sistem gameplay modular, dan optimasi script anti-lag buatan anak bangsa. Mari bangun game karya Indonesia terbaik!</p>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-4">
+          <a href="#" onclick="return navToPage(event, 'assets')" class="bg-red-600 hover:bg-red-700 text-white font-black px-7 py-4 rounded-xl transition-all shadow-lg shadow-red-600/30 flex items-center gap-2.5 text-xs uppercase tracking-widest">
+            EXPLORE CATALOG <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="https://www.youtube.com/channel/UCXxcg51brUr-6yo2lPSfydw" target="_blank" rel="noopener noreferrer" class="bg-[#09090f] hover:bg-[#12121e] text-white border border-[#1a1a2e] font-bold px-7 py-4 rounded-xl transition-all flex items-center gap-2 text-xs uppercase tracking-widest">
+            <i class="fa-brands fa-youtube text-red-500 animate-pulse"></i>
+            SUBSCRIBE CHANNEL ALDIAN DEV CENTER
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Right Side Visual Cover -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden border border-[#1c1c2f] bg-[#07070d] p-4 shadow-2xl group">
+          <div class="absolute top-6 left-6 z-10 bg-red-600 text-[9px] font-black text-white px-3 py-1 rounded-md tracking-widest uppercase">
+            ACTIVE PORTFOLIO
+          </div>
+
+          <div class="h-72 w-full rounded-xl overflow-hidden relative border border-[#131322]">
+            <img src="https://i.ibb.co.com/84294gv8/Chat-GPT-Image-5-Des-2025-15-58-12.png" alt="Indonesia Virtual Concept" class="w-full h-full object-cover opacity-70 filter saturate-[1.1] group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07070d] via-[#07070d]/30 to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6">
+              <!-- Editable Banner Title -->
+              <div id="heroBannerTitle-container" class="relative inline-block transition-all duration-300">
+                <h4 id="heroBannerTitle-text" class="text-3xl font-black text-white tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-white">INDONESIA VIRTUAL 2.0</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: HOME ======================= -->
+
+
+<!-- ======================= HALAMAN: ASSETS ======================= -->
+<div id="page-assets" class="app-page">
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#121222] pb-8 mb-12">
+      <div>
+        <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2.5 tracking-tight uppercase">
+          <i class="fa-solid fa-folder-open text-red-500"></i>
+          ROBLOX FREE ASSETS
+        </h3>
+        <p class="text-[10px] text-[#71717a] font-bold uppercase tracking-widest">
+          Sistem Dual Download (Roblox Creator Store &amp; MediaFire .RBXM)
+        </p>
+      </div>
+
+      <!-- Tab Categories Switcher -->
+      <div class="flex flex-wrap gap-2.5" id="category-tabs-container">
+        <!-- Built Dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- Asset Cards Dynamic Container Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="assets-grid-container">
+      <!-- Cards populated by JS -->
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: ASSETS ======================= -->
+
+
+<!-- ======================= HALAMAN: TUTORIAL ======================= -->
+<div id="page-tutorial" class="app-page">
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      
+      <div class="space-y-6">
+        <span class="inline-flex items-center gap-2 text-[10px] text-red-500 font-black uppercase tracking-widest">
+          <i class="fa-brands fa-youtube animate-pulse"></i> PANDUAN INTEGRASI ROBLOX STUDIO
+        </span>
+
+        <!-- Editable Tutorial Heading -->
+        <div id="tutorialHeading-container" class="relative inline-block transition-all duration-300">
+          <h3 id="tutorialHeading-text" class="text-3xl font-black text-white leading-tight uppercase">TUTORIAL CARA PASANG FREE SYSTEM</h3>
+        </div>
+
+        <!-- Editable Tutorial Subtitle -->
+        <div id="tutorialSub-container" class="relative block transition-all duration-300">
+          <p id="tutorialSub-text" class="text-sm text-[#8e8e93] leading-relaxed">Tonton video dokumentasi resmi dari RBLX GACHA LIFE INDONESIA untuk memahami langkah instalasi file .RBXM dan integrasi Lua Script ke map buatanmu. Jangan lupa dukung dengan Subscribe, Like, & Share!</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#07070d] border border-[#121222] space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-red-600/10 border border-red-500/30 flex items-center justify-center font-bold text-red-500">
+              ⚡
+            </div>
+            <div>
+              <h5 class="text-[11px] font-black text-white uppercase tracking-widest">LANGKAH CEPAT INSTALASI</h5>
+              <p class="text-[9px] text-[#71717a] font-bold uppercase tracking-widest">Hanya memakan waktu 1 menit</p>
+            </div>
+          </div>
+          <p class="text-xs text-[#8e8e93] leading-relaxed">
+            Unduh file <code class="text-amber-500 font-mono">.RBXM</code> dari link Mediafire, lalu di dalam Roblox Studio, klik kanan di bagian <code class="text-emerald-400 font-mono">Workspace</code>, pilih <code class="text-white font-mono">Insert from File...</code>, dan masukkan model tersebut. Semua script di dalamnya sudah disiapkan secara modular!
+          </p>
+        </div>
+      </div>
+
+      <!-- YouTube Mockup -->
+      <div class="relative aspect-video bg-black rounded-2xl overflow-hidden border border-[#1a1a2e] shadow-2xl group">
+        <img src="https://img.youtube.com/vi/mQVn1nT_Y8o/hqdefault.jpg" alt="Tutorial Cara Pasang Free System &amp; Model Shark" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500">
+        <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-black via-black/50 to-black/20 p-6">
+          <i class="fa-brands fa-youtube text-5xl text-red-600 mb-3 group-hover:scale-110 transition-transform duration-300"></i>
+          <span class="text-[9px] font-black tracking-widest text-amber-500 uppercase mb-1">RBLX GACHA LIFE INDONESIA</span>
+          <p class="text-xs text-white font-bold text-center uppercase max-w-xs mb-4">Tutorial Cara Pasang Free System &amp; Model Shark</p>
+          <a href="https://www.youtube.com/watch?v=mQVn1nT_Y8o&t=45s" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white text-[9px] font-black uppercase tracking-widest px-6 py-3 rounded-lg transition-all shadow-lg shadow-red-600/30">
+            Tonton di YouTube
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: TUTORIAL ======================= -->
+
+
+<!-- ======================= HALAMAN: DISCORD ======================= -->
+<div id="page-discord" class="app-page">
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#121222] pb-8 mb-12">
+      <div>
+        <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2.5 tracking-tight uppercase">
+          <i class="fa-brands fa-discord text-[#5865F2]"></i>
+          KOMUNITAS DISCORD
+        </h3>
+        <p class="text-[10px] text-[#71717a] font-bold uppercase tracking-widest">
+          Gabung server Discord resmi & komunitas partner kami
+        </p>
+      </div>
+      <!-- Tombol tambah, cuma muncul buat owner -->
+      <div id="discord-add-btn-container"></div>
+    </div>
+
+    <!-- Discord Cards Dynamic Container Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="discord-grid-container">
+      <!-- Cards populated by JS -->
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: DISCORD ======================= -->
+
+
+<!-- ======================= HALAMAN: INFO DEVELOPER ======================= -->
+<div id="page-infodev" class="app-page">
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 pt-12">
+    <h3 class="text-2xl font-black text-white mb-6 flex items-center gap-2.5 tracking-tight uppercase">
+      <i class="fa-solid fa-chart-simple text-red-500"></i>
+      STATISTIK DEV CENTER
+    </h3>
+
+    <!-- Banner PNG statistik (opsional, isi via BANNER_STATS_INFO_URL di script) -->
+    <div id="stats-banner-container" class="mb-6"></div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+      <div class="p-3.5 rounded-xl bg-[#030306] border border-[#131322] text-center">
+        <span id="stats-count-info" class="block text-2xl font-black text-white tracking-tight">0</span>
+        <span class="text-[9px] text-[#71717a] font-bold uppercase tracking-widest">ASET AKTIF</span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#030306] border border-[#131322] text-center">
+        <span id="stats-totallogin-info" class="block text-2xl font-black text-[#10b981] tracking-tight">0</span>
+        <span class="text-[9px] text-[#71717a] font-bold uppercase tracking-widest">TOTAL LOGIN</span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#030306] border border-[#131322] text-center">
+        <span id="stats-discord-count-info" class="block text-2xl font-black text-[#5865F2] tracking-tight">0</span>
+        <span class="text-[9px] text-[#71717a] font-bold uppercase tracking-widest">KOMUNITAS DISCORD</span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#030306] border border-[#131322] text-center">
+        <span id="stats-maps-count-info" class="block text-2xl font-black text-amber-400 tracking-tight">0</span>
+        <span class="text-[9px] text-[#71717a] font-bold uppercase tracking-widest">MAP ROBLOX</span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#030306] border border-[#131322] text-center">
+        <span id="stats-robloxcommunity-count-info" class="block text-2xl font-black text-red-400 tracking-tight">0</span>
+        <span class="text-[9px] text-[#71717a] font-bold uppercase tracking-widest">KOMUNITAS ROBLOX</span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#030306] border border-[#131322] text-center">
+        <span id="stats-videos-count-info" class="block text-2xl font-black text-red-500 tracking-tight">0</span>
+        <span class="text-[9px] text-[#71717a] font-bold uppercase tracking-widest">VIDEO YOUTUBE</span>
+      </div>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-12 bg-gradient-to-b from-[#030306] to-[#010103]">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+      <div class="space-y-3">
+        <h4 class="text-xs font-black text-white tracking-widest uppercase">🛡️ ALDIAN DEV CENTER</h4>
+        <p class="text-xs text-[#71717a] leading-relaxed">
+          Sebuah wadah kreativitas pengembang Roblox Indonesia untuk saling bersinergi, berbagi karya berkualitas tinggi, serta berkontribusi bagi kemajuan skena game virtual tanah air.
+        </p>
+      </div>
+      <div class="space-y-3">
+        <h4 class="text-xs font-black text-white tracking-widest uppercase">🌐 KOMUNITAS SOSIAL MEDIA</h4>
+        <p class="text-xs text-[#71717a] leading-relaxed">
+          Ikuti seluruh platform media sosial resmi kami agar kamu tidak tertinggal informasi peluncuran aset, sistem mekanika map baru, maupun video edukasi Roblox Studio terupdate.
+        </p>
+      </div>
+      <div class="space-y-3">
+        <h4 class="text-xs font-black text-white tracking-widest uppercase">💬 DISCORD &amp; SUPORT</h4>
+        <p class="text-xs text-[#71717a] leading-relaxed">
+          Memiliki pertanyaan teknis, kendala saat mengunggah model, atau sekadar ingin menyapa komunitas kami? Silakan masuk langsung ke server Discord Garuda Indonesia yang tertera di bawah.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: INFO DEVELOPER ======================= -->
+
+
+<!-- ======================= HALAMAN: SHARE MAP ROBLOX ======================= -->
+<div id="page-maps" class="app-page">
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#ef4444#efffff] pb-8 mb-12">
+      <div>
+        <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2.5 tracking-tight uppercase">
+          <i class="fa-solid fa-map-location-dot text-red-500"></i>
+          SHARE MAP ROBLOX
+        </h3>
+        <p class="text-[10px] text-[#71717a] font-bold uppercase tracking-widest">
+          Kumpulan link map / game Roblox buatan komunitas Garuda Nusantara
+        </p>
+      </div>
+      <!-- Tombol tambah, cuma muncul buat owner -->
+      <div id="maps-add-btn-container"></div>
+    </div>
+
+    <!-- Map Cards Dynamic Container Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="maps-grid-container">
+      <!-- Cards populated by JS -->
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: SHARE MAP ROBLOX ======================= -->
+
+
+<!-- ======================= HALAMAN: KOMUNITAS ROBLOX ======================= -->
+<div id="page-robloxcommunity" class="app-page">
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#121222] pb-8 mb-12">
+      <div>
+        <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2.5 tracking-tight uppercase">
+          <i class="fa-solid fa-cubes text-red-500"></i>
+          KOMUNITAS ROBLOX
+        </h3>
+        <p class="text-[10px] text-[#71717a] font-bold uppercase tracking-widest">
+          Kumpulan Group / Komunitas resmi Roblox Garuda Nusantara
+        </p>
+      </div>
+      <!-- Tombol tambah, cuma muncul buat owner -->
+      <div id="robloxcommunity-add-btn-container"></div>
+    </div>
+
+    <!-- Komunitas Roblox Cards Dynamic Container Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="robloxcommunity-grid-container">
+      <!-- Cards populated by JS -->
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: KOMUNITAS ROBLOX ======================= -->
+
+
+<!-- ======================= HALAMAN: GALERI VIDEO ======================= -->
+<div id="page-videos" class="app-page">
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#121222] pb-8 mb-12">
+      <div>
+        <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2.5 tracking-tight uppercase">
+          <i class="fa-brands fa-youtube text-red-500"></i>
+          GALERI VIDEO
+        </h3>
+        <p class="text-[10px] text-[#71717a] font-bold uppercase tracking-widest">
+          Konten dari channel sendiri &amp; video pilihan seputar Roblox
+        </p>
+      </div>
+
+      <!-- Tab Filter: Semua / Channel Sendiri / Random -->
+      <div class="flex flex-wrap gap-2.5" id="video-tabs-container">
+        <!-- Built Dynamically via JS -->
+      </div>
+    </div>
+
+    <div class="flex justify-end mb-6">
+      <!-- Tombol tambah, cuma muncul buat owner -->
+      <div id="videos-add-btn-container"></div>
+    </div>
+
+    <!-- Video Cards Dynamic Container Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="videos-grid-container">
+      <!-- Cards populated by JS -->
+    </div>
+  </section>
+</div>
+<!-- ======================= END HALAMAN: GALERI VIDEO ======================= -->
+
+
+<!-- ======================= FOOTER (SHARED DI SEMUA HALAMAN) ======================= -->
+<footer class="border-t border-[#121222] bg-[#020204] py-12 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="text-center md:text-left">
+        <h4 class="text-xs font-black text-white tracking-widest uppercase">ALDIAN DEV CENTER</h4>
+        <p class="text-[10px] text-[#52525b] font-bold uppercase mt-1.5 tracking-wider">
+          © 2026 Aldian. All rights reserved. Designed with GARUDA-inspired dark-minimalist interface.
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <a href="https://discord.gg/gyuYbP68XK" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#07070d] hover:bg-red-600/10 rounded-xl border border-[#ef4444#efffff] text-[#a1a1aa] hover:text-red-500 transition-all" title="Join Discord">
+          <i class="fa-brands fa-discord text-sm"></i>
+        </a>
+        <a href="https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#07070d] hover:bg-red-600/10 rounded-xl border border-[#ef4444#efffff] text-[#a1a1aa] hover:text-red-500 transition-all" title="Roblox Community">
+          <i class="fa-solid fa-cubes text-sm"></i>
+        </a>
+        <a href="https://www.youtube.com/channel/UCXxcg51brUr-6yo2lPSfydw" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#07070d] hover:bg-red-600/10 rounded-xl border border-[#ef4444#efffff] text-[#a1a1aa] hover:text-red-500 transition-all" title="SUBSCRIBE YouTube Channel RBLX GACHA LIFE INDONESIA">
+          <i class="fa-brands fa-youtube text-sm"></i>
+        </a>
+        <a href="https://www.tiktok.com/@aldiangaming6541" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#07070d] hover:bg-red-600/10 rounded-xl border border-[#ef4444#efffff] text-[#a1a1aa] hover:text-red-500 transition-all" title="Follow TikTok">
+          <i class="fa-brands fa-tiktok text-sm"></i>
+        </a>
+        <a href="https://www.instagram.com/aldian_nkrihargamati/" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#07070d] hover:bg-red-600/10 rounded-xl border border-[#ef4444#efffff] text-[#a1a1aa] hover:text-red-500 transition-all" title="Follow Instagram">
+          <i class="fa-brands fa-instagram text-sm"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61576386677412" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#07070d] hover:bg-red-600/10 rounded-xl border border-[#ef4444#efffff] text-[#a1a1aa] hover:text-red-500 transition-all" title="Follow Facebook">
+          <i class="fa-brands fa-facebook text-sm"></i>
+        </a>        
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Trigger Floater Button (Hanya muncul jika logged in sebagai admin/owner) -->
+  <div class="fixed bottom-6 right-6 z-40" id="floater-action-container">
+    <!-- Rendered Dynamically -->
+  </div>
+
+  <!-- Regular Visitor Split Login Modal (Matching Cuplikan layar 2026-07-08 130307.png & 131334.png) -->
+  <div id="visitor-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
+    <div class="bg-[#07070d] border border-[#1a1a2e] w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col lg:flex-row min-h-[550px]">
+      
+      <!-- Left side: Selling points (Nusantara Marketplace Banner info) -->
+      <div class="w-full lg:w-1/2 p-8 lg:p-12 bg-gradient-to-br from-zinc-950 to-[#07070d] border-b lg:border-b-0 lg:border-r border-[#121222] flex flex-col justify-between">
+        <div class="space-y-6">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center font-bold text-white shadow shadow-red-600/30">🦅</div>
+          <h3 id="modal-sell-heading" class="text-3xl font-black text-white leading-tight uppercase">Game developer marketplace Indonesia.</h3>
+          <p id="modal-sell-subtext" class="text-xs text-[#71717a] font-bold uppercase tracking-wider leading-relaxed">Platform premium untuk aset Roblox dan layanan GTA SAMP - support jelas dari order sampai delivery.</p>
+          
+          <div class="space-y-4 pt-4">
+            <div class="flex items-center gap-3 bg-[#030306] p-3.5 rounded-xl border border-[#121222]">
+              <i class="fa-solid fa-bolt text-red-500"></i>
+              <div>
+                <h5 class="text-[11px] font-black text-white uppercase">Pengiriman Cepat</h5>
+                <p class="text-[9px] text-[#71717a] uppercase">Pengiriman cepat untuk semua digital asset</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-[#030306] p-3.5 rounded-xl border border-[#121222]">
+              <i class="fa-solid fa-shield text-red-500"></i>
+              <div>
+                <h5 class="text-[11px] font-black text-white uppercase">Platform Aman</h5>
+                <p class="text-[9px] text-[#71717a] uppercase">Keamanan tingkat enterprise untuk akunmu</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-[#030306] p-3.5 rounded-xl border border-[#121222]">
+              <i class="fa-solid fa-gift text-red-500"></i>
+              <div>
+                <h5 class="text-[11px] font-black text-white uppercase">Free Assets</h5>
+                <p class="text-[9px] text-[#71717a] uppercase">Aset gratis tersedia untuk semua</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="toggleModal('visitor-login-modal', false)" class="text-xs font-bold text-[#a1a1aa] hover:text-white transition-colors pt-6 text-left">&larr; Back to Home</button>
+      </div>
+
+      <!-- Right side: Visitor Auth form (Classic email + Social Logins) -->
+      <div class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+        
+        <!-- Tab: Login Pane (Masuk) -->
+        <div id="form-login-pane" class="space-y-4">
+          <div>
+            <h3 class="text-2xl font-black text-white uppercase tracking-tight">Masuk</h3>
+            <p class="text-xs text-[#71717a]">Belum punya akun? <button onclick="switchVisitorAuthMode('register')" class="text-red-500 font-bold hover:underline">Daftar gratis</button></p>
+          </div>
+
+          <form id="visitor-login-form" class="space-y-4" onsubmit="handleEmailLogin(event)">
+            <div>
+              <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">EMAIL</label>
+              <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-3 flex items-center gap-3 focus-within:border-red-500 transition-all">
+                <i class="fa-solid fa-envelope text-zinc-600"></i>
+                <input type="email" id="visitor-email" placeholder="LOGIN EMAIL" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 font-semibold" required>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">PASSWORD</label>
+              <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-3 flex items-center gap-3 focus-within:border-red-500 transition-all">
+                <i class="fa-solid fa-lock text-zinc-600"></i>
+                <input type="password" id="visitor-password" placeholder="••••••••••••" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 font-semibold" required>
+                <button type="button" onclick="toggleShowPassword('visitor-password', this)" class="text-zinc-600 hover:text-white transition-colors" title="Lihat sandi">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs py-2">
+              <label class="flex items-center gap-2 cursor-pointer text-[#a1a1aa] select-none">
+                <input type="checkbox" class="accent-red-600 rounded"> Ingat saya
+              </label>
+              <a href="#" onclick="toggleModal('visitor-login-modal', false); toggleModal('reset-password-modal', true); return false;" class="text-red-500 font-bold hover:underline">Lupa password?</a>
+            </div>
+
+            <!-- Simulated Cloudflare verification banner -->
+            <div class="bg-[#030306] border border-zinc-900 p-3.5 rounded-xl flex items-center justify-between">
+              <span class="text-[10px] text-zinc-400 font-bold flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500 animate-pulse"></i> Verified by Cloudflare
+              </span>
+              <span class="text-[8px] text-zinc-600 font-black uppercase tracking-wider">Cloudflare</span>
+            </div>
+
+            <button type="submit" class="w-full bg-white hover:bg-zinc-200 text-black font-black py-3.5 rounded-xl transition-all tracking-widest uppercase text-xs">MASUK</button>
+          </form>
+        </div>
+
+        <!-- Tab: Register Pane (Buat Akun) -->
+        <div id="form-register-pane" class="space-y-4 hidden animate-fade-in">
+          <div>
+            <h3 class="text-2xl font-black text-white uppercase tracking-tight">Buat Akun</h3>
+            <p class="text-xs text-[#71717a]">Sudah punya akun? <button onclick="switchVisitorAuthMode('login')" class="text-red-500 font-bold hover:underline">Masuk</button></p>
+          </div>
+
+          <form id="visitor-register-form" class="space-y-4" onsubmit="handleEmailRegister(event)">
+            <div>
+              <label class="block text-[10px] font-black text-[#71717a] mb-1.5 uppercase tracking-widest">USERNAME</label>
+              <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-3 flex items-center gap-3 focus-within:border-red-500 transition-all">
+                <i class="fa-solid fa-user text-zinc-600"></i>
+                <input type="text" id="register-username" placeholder="namakamu" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 font-semibold" required>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-black text-[#71717a] mb-1.5 uppercase tracking-widest">ALAMAT EMAIL</label>
+              <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-3 flex items-center gap-3 focus-within:border-red-500 transition-all">
+                <i class="fa-solid fa-envelope text-zinc-600"></i>
+                <input type="email" id="register-email" placeholder="kamu@email.com" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 font-semibold" required>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-black text-[#71717a] mb-1.5 uppercase tracking-widest">PASSWORD</label>
+              <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-3 flex items-center gap-3 focus-within:border-red-500 transition-all">
+                <i class="fa-solid fa-lock text-zinc-600"></i>
+                <input type="password" id="register-password" placeholder="••••••••••••" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 font-semibold" required>
+                <button type="button" onclick="toggleShowPassword('register-password', this)" class="text-zinc-600 hover:text-white transition-colors" title="Lihat sandi">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5 text-[10px] text-[#71717a] leading-normal py-1">
+              <input type="checkbox" id="agree-check" class="accent-red-600 mt-0.5" required>
+              <label for="agree-check">Saya setuju dengan Syarat Layanan, Kebijakan Privasi dan Pedoman Komunitas</label>
+            </div>
+
+            <div class="bg-[#030306] border border-zinc-900 p-3.5 rounded-xl flex items-center justify-between">
+              <span class="text-[10px] text-zinc-400 font-bold flex items-center gap-2">
+                <i class="fa-solid fa-spinner animate-spin text-amber-500"></i> Melakukan verifikasi...
+              </span>
+              <span class="text-[8px] text-zinc-600 font-black uppercase tracking-wider">Cloudflare</span>
+            </div>
+
+            <button type="submit" class="w-full bg-white hover:bg-zinc-200 text-black font-black py-3.5 rounded-xl transition-all tracking-widest uppercase text-xs">BUAT AKUN</button>
+          </form>
+        </div>
+
+        <!-- Login pakai Email/Password saja -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Simulated In-Page Holographic Auth Progress Overlay (Sebagai ganti alert/prompt dialog browser) -->
+  <div id="hologram-loading-overlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/95 scanlines">
+    <div class="text-center space-y-4 max-w-sm p-8 bg-zinc-950 border border-zinc-900 rounded-2xl">
+      <div class="relative w-16 h-16 mx-auto">
+        <div class="absolute inset-0 border-4 border-red-600/20 rounded-full"></div>
+        <div class="absolute inset-0 border-4 border-red-500 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+      <h4 id="loading-overlay-title" class="text-xs font-mono font-bold text-red-500 crt-glow uppercase tracking-widest">Menghubungkan Layanan...</h4>
+      <p id="loading-overlay-subtext" class="text-[10px] font-mono text-zinc-500 uppercase">Mengotorisasi token API sosial media</p>
+    </div>
+  </div>
+
+  <!-- Login Admin Modal Overlay (Holographic Mainframe Terminal for Backup Login) -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/95 backdrop-blur-md animate-fade-in scanlines">
+    <div class="bg-[#020204]/90 border-2 border-red-600/30 w-full max-w-lg rounded-2xl overflow-hidden p-6 shadow-2xl shadow-red-950/40 relative crt-monitor">
+      <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-600 via-amber-500 to-red-600 shadow-[0_0_15px_rgba(239,68,68,0.5)]"></div>
+      
+      <button onclick="toggleModal('login-modal', false)" class="absolute top-4 right-4 text-zinc-500 hover:text-red-500 transition-colors font-mono text-xs tracking-wider">[ESC_CLOSE_SYSTEM]</button>
+
+      <div class="bg-black/80 border border-zinc-900 rounded-xl p-5 font-mono text-xs text-red-500 space-y-3 min-h-[145px] select-none mb-6">
+        <div class="flex items-center gap-2 text-[#71717a] border-b border-zinc-900 pb-2">
+          <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+          <span class="tracking-widest text-[9px] font-black uppercase">ALDIAN-DEVCENTER SECURE SYSTEM v2.4</span>
+        </div>
+        <div class="space-y-1" id="terminal-screen-output"></div>
+      </div>
+
+      <form id="login-form" class="space-y-4" onsubmit="handleTerminalAdminSubmit(event)">
+        <div class="space-y-3 font-mono">
+          <div class="bg-zinc-950/80 border border-zinc-900 rounded-xl p-3 flex items-center gap-2">
+            <span class="text-red-500 font-bold crt-glow">admin@terminal:~$</span>
+            <input type="email" id="login-username" placeholder="Email Owner (Firebase Auth)" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 tracking-wider font-semibold" autocomplete="off" required>
+          </div>
+          <div class="bg-zinc-950/80 border border-zinc-900 rounded-xl p-3 flex items-center gap-2">
+            <span class="text-red-500 font-bold crt-glow">admin@keychain:~$</span>
+            <input type="password" id="login-password" placeholder="Password Firebase Owner" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 tracking-wider font-semibold" required>
+          </div>
+        </div>
+
+        <div id="login-error-msg" class="text-xs text-red-500 hidden flex items-center gap-2 bg-red-950/20 p-3.5 rounded-lg border border-red-500/20 font-mono crt-glow font-semibold animate-pulse">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>ACCESS DENIED: Email/password Firebase salah.</span>
+        </div>
+
+        <div class="pt-2 flex gap-3 font-mono text-xs">
+          <button type="button" onclick="toggleModal('login-modal', false)" class="w-1/2 bg-[#09090f] hover:bg-zinc-900/60 text-zinc-500 hover:text-white py-3.5 rounded-xl border border-zinc-900 transition-all tracking-widest uppercase font-bold">[ ABORT_CONNECT ]</button>
+          <button type="submit" class="w-1/2 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black py-3.5 rounded-xl shadow-lg shadow-red-600/20 hover:shadow-red-600/40 transition-all tracking-widest uppercase font-bold crt-glow">[ INITIATE_LOGIN ]</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live text edit field Modal overlay -->
+  <div id="text-edit-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
+    <div class="bg-[#07070d] border border-[#1a1a2e] w-full max-w-xl rounded-2xl overflow-hidden p-6 shadow-2xl relative">
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-600 via-amber-500 to-red-600"></div>
+      
+      <div class="flex items-center justify-between border-b border-[#121222] pb-4 mb-5">
+        <h3 class="text-xs font-black text-white uppercase tracking-widest flex items-center gap-2">
+          <i class="fa-solid fa-pen text-red-500"></i>
+          Live Text Editor (Admin)
+        </h3>
+        <button onclick="toggleModal('text-edit-modal', false)" class="text-gray-400 hover:text-white font-bold p-1 bg-zinc-900/50 rounded-lg border border-[#121222]">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Konten Baru</label>
+          <div id="text-edit-input-container"></div>
+        </div>
+        <div class="flex gap-3 pt-2">
+          <button onclick="toggleModal('text-edit-modal', false)" class="w-1/2 bg-[#09090f] hover:bg-zinc-900 text-[#71717a] font-bold py-3 rounded-xl border border-[#1c1c2f] text-[10px] uppercase tracking-widest">Batal</button>
+          <button id="text-edit-save-btn" class="w-1/2 bg-red-600 hover:bg-red-700 text-white font-black py-3 rounded-xl shadow-lg shadow-red-600/20 text-[10px] uppercase tracking-widest">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Asset Confirmation Modal Overlay -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
+    <div class="bg-[#07070d] border border-[#1a1a2e] w-full max-w-sm rounded-2xl overflow-hidden p-6 shadow-2xl text-center relative">
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-red-600"></div>
+      <div class="w-12 h-12 bg-red-950/40 text-red-500 rounded-xl flex items-center justify-center mx-auto mb-3 border border-red-500/30">
+        <i class="fa-solid fa-trash-can text-xl animate-bounce"></i>
+      </div>
+      
+      <h3 class="text-xs font-black text-white uppercase tracking-widest mb-2">Hapus Aset ini?</h3>
+      <p id="delete-modal-text" class="text-xs text-[#8e8e93] mb-6 leading-relaxed"></p>
+
+      <div class="flex gap-3">
+        <button onclick="toggleModal('delete-modal', false)" class="w-1/2 bg-[#030306] hover:bg-[#12121e] text-[#a1a1aa] font-bold py-2.5 rounded-xl border border-[#1c1c2f] text-[10px] uppercase tracking-widest">Batal</button>
+        <button id="confirm-delete-btn" class="w-1/2 bg-red-600 hover:bg-red-700 text-white font-black py-2.5 rounded-xl shadow-lg shadow-red-600/20 text-[10px] uppercase tracking-widest">Hapus Permanen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Required Modal (proteksi link keluar/download buat pengunjung belum login) -->
+  <div id="reset-password-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
+    <div class="bg-[#07070d] border border-[#1a1a2e] w-full max-w-md rounded-2xl overflow-hidden p-8 shadow-2xl text-center relative">
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-600 via-amber-500 to-red-600"></div>
+
+      <div class="w-14 h-14 rounded-full bg-red-950/40 border border-red-500/30 flex items-center justify-center mx-auto mb-4">
+        <i class="fa-solid fa-key text-red-500 text-lg"></i>
+      </div>
+
+      <h3 class="text-xl font-black text-white uppercase tracking-tight mb-2">Reset Password Kamu</h3>
+      <p class="text-xs text-[#71717a] mb-6 leading-relaxed">Masukkan alamat email kamu, dan kami akan kirimkan link aman untuk reset password.</p>
+
+      <form id="reset-password-form" class="space-y-4 text-left" onsubmit="handleForgotPasswordModal(event)">
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Alamat Email</label>
+          <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-3 flex items-center gap-3 focus-within:border-red-500 transition-all">
+            <i class="fa-solid fa-envelope text-zinc-600"></i>
+            <input type="email" id="reset-password-email" placeholder="kamu@email.com" class="bg-transparent w-full text-white text-sm focus:outline-none placeholder-zinc-700 font-semibold" required>
+          </div>
+        </div>
+
+        <div class="bg-[#030306] border border-zinc-900 p-3.5 rounded-xl text-[10px] text-zinc-400 font-bold leading-relaxed">
+          Demi keamanan, link reset akan kedaluwarsa dalam <span class="text-white">15 menit</span>.
+        </div>
+
+        <button type="submit" class="w-full bg-white hover:bg-zinc-200 text-black font-black py-3.5 rounded-xl transition-all tracking-widest uppercase text-xs">Kirim Link Reset</button>
+      </form>
+
+      <div class="flex items-center justify-between pt-5 text-[10px] font-bold uppercase tracking-widest">
+        <button onclick="toggleModal('reset-password-modal', false); toggleModal('visitor-login-modal', true); switchVisitorAuthMode('login')" class="text-[#71717a] hover:text-white transition-colors">&larr; Kembali ke Masuk</button>
+        <button onclick="toggleModal('reset-password-modal', false); toggleModal('visitor-login-modal', true); switchVisitorAuthMode('register')" class="text-red-500 hover:underline">Buat Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="login-required-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
+    <div class="bg-[#07070d] border border-[#1a1a2e] w-full max-w-sm rounded-2xl overflow-hidden p-6 shadow-2xl text-center relative">
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-red-600"></div>
+      <div class="w-12 h-12 bg-zinc-800/60 text-[#a1a1aa] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#1c1c2f]">
+        <i class="fa-solid fa-lock text-lg"></i>
+      </div>
+
+      <h3 class="text-base font-black text-white mb-2">Login Diperlukan</h3>
+      <p id="login-required-text" class="text-xs text-[#8e8e93] mb-6 leading-relaxed">Kamu perlu login untuk mengunduh aset ini.</p>
+
+      <div class="flex flex-col gap-3">
+        <button onclick="toggleModal('login-required-modal', false); toggleModal('visitor-login-modal', true); switchVisitorAuthMode('login')" class="w-full bg-white hover:bg-zinc-200 text-black font-black py-3 rounded-xl text-xs uppercase tracking-widest transition-all">Masuk</button>
+        <button onclick="toggleModal('login-required-modal', false); toggleModal('visitor-login-modal', true); switchVisitorAuthMode('register')" class="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-3 rounded-xl text-xs uppercase tracking-widest border border-[#1c1c2f] transition-all">Daftar Gratis</button>
+        <button onclick="toggleModal('login-required-modal', false)" class="w-full text-[#71717a] hover:text-white font-bold py-2 text-xs uppercase tracking-widest transition-all">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast-notif" class="fixed bottom-6 left-6 z-50 bg-[#07070d] border border-red-500 text-white text-[10px] font-black uppercase tracking-widest px-5 py-4 rounded-xl shadow-2xl shadow-red-950/50 hidden items-center gap-3 animate-fade-in">
+    <div class="w-2 h-2 rounded-full bg-red-500 animate-ping"></div>
+    <span id="toast-notif-msg"></span>
+  </div>
+
+
+<!-- ======================= HALAMAN: FORM ASET (TAMBAH/EDIT) ======================= -->
+<div id="page-form" class="app-page">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header halaman form -->
+    <div class="border-b border-[#11111a] px-6 lg:px-12 py-4">
+      <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <button onclick="closeSidebar()" class="flex items-center gap-2 text-[#a1a1aa] hover:text-white transition-colors text-xs font-black uppercase tracking-widest">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+        </button>
+        <div class="flex items-center gap-2 bg-red-950/40 border border-red-500/30 py-1.5 px-3 rounded-xl">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span class="text-[10px] text-red-400 font-black tracking-wider uppercase">Mode Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-3xl mx-auto w-full px-6 lg:px-12 py-10">
+      <div class="mb-8">
+        <h3 id="form-page-action-title" class="text-2xl font-black text-white uppercase tracking-tight flex items-center gap-2.5">
+          <i class="fa-solid fa-lock-open text-amber-500"></i>
+          Sisipkan Model / Script Baru
+        </h3>
+        <p class="text-[10px] text-[#10b981] font-bold mt-2 uppercase tracking-widest">
+          Mode Admin Aktif • Tersimpan ke Firestore
+        </p>
+      </div>
+
+      <form id="asset-form" class="space-y-5 bg-[#07070d] border border-[#121222] rounded-2xl p-6 lg:p-8" onsubmit="handleAssetFormSubmit(event)">
+        <input type="hidden" id="asset-form-id">
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Nama Aset / Model</label>
+          <input type="text" id="asset-form-name" placeholder="Contoh: Script Anti-Lag Premium V2" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Kategori</label>
+          <select id="asset-form-category" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+            <option value="model">📦 FREE_MODELS 3D / Aset</option>
+            <option value="script">📜 LUA SCRIPT</option>
+            <option value="sistem"> 📦 FREE SISTEM </option>
+            <option value="plugin"> 📦 PLUGIN </option>
+            <option value="random"> 📦 RENDOM </option>
+            <option value="kit sistem"> 📦 KIT SISTEM </option>
+            <option value="FISHINGKIT"> 🦅 KIT fishingsysistem </option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Deskripsi</label>
+          <textarea id="asset-form-desc" rows="3" placeholder="Tulis spesifikasi, kegunaan, atau panduan singkat aset ini... (opsional)" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Image URL (Opsional)</label>
+          <input type="url" id="asset-form-image" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+        </div>
+
+        <div class="bg-[#030306] p-4 rounded-xl border border-[#121222] space-y-4">
+          <div class="text-[10px] font-black text-red-400 uppercase tracking-widest border-b border-[#121222] pb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i> Sistem Dual Download (Dua Link)
+          </div>
+          
+          <div>
+            <label class="block text-[9px] font-bold text-[#71717a] mb-1.5 uppercase tracking-widest">Opsi 1: Link Toko Roblox (Creator Store)</label>
+            <input type="url" id="asset-form-roblox" placeholder="https://www.roblox.com/library/..." class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+          </div>
+
+          <div>
+            <label class="block text-[9px] font-bold text-[#71717a] mb-1.5 uppercase tracking-widest">Opsi 2: Link Direct File / MediaFire (.RBXM)</label>
+            <input type="url" id="asset-form-mediafire" placeholder="https://www.mediafire.com/file/..." class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Kode Lua Script (Opsional)</label>
+          <textarea id="asset-form-script" rows="4" placeholder="-- Tempel kode script di sini..." class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm font-mono text-emerald-400 focus:outline-none focus:border-red-500 transition-colors"></textarea>
+        </div>
+
+        <div class="pt-4 border-t border-[#121222] flex gap-3">
+          <button type="button" onclick="closeSidebar()" class="w-1/2 bg-zinc-900/50 hover:bg-zinc-800 text-[#a1a1aa] font-bold py-3.5 rounded-xl text-[10px] uppercase tracking-widest">Batal</button>
+          <button type="submit" class="w-1/2 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black py-3.5 rounded-xl shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span id="sidebar-submit-btn-text">Terbitkan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- ======================= END HALAMAN FORM ASET ======================= -->
+
+
+<!-- ======================= HALAMAN: FORM DISCORD (TAMBAH/EDIT) ======================= -->
+<div id="page-discord-form" class="app-page">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header halaman form discord -->
+    <div class="border-b border-[#11111a] px-6 lg:px-12 py-4">
+      <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <button onclick="closeDiscordSidebar()" class="flex items-center gap-2 text-[#a1a1aa] hover:text-white transition-colors text-xs font-black uppercase tracking-widest">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+        </button>
+        <div class="flex items-center gap-2 bg-indigo-950/40 border border-indigo-500/30 py-1.5 px-3 rounded-xl">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#5865F2] animate-pulse"></span>
+          <span class="text-[10px] text-indigo-300 font-black tracking-wider uppercase">Mode Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-3xl mx-auto w-full px-6 lg:px-12 py-10">
+      <div class="mb-8">
+        <h3 id="discord-page-action-title" class="text-2xl font-black text-white uppercase tracking-tight flex items-center gap-2.5">
+          <i class="fa-brands fa-discord text-[#5865F2]"></i>
+          Tambah Komunitas Discord
+        </h3>
+        <p class="text-[10px] text-[#10b981] font-bold mt-2 uppercase tracking-widest">
+          Mode Admin Aktif • Tersimpan ke Firestore
+        </p>
+      </div>
+
+      <form id="discord-form" class="space-y-5 bg-[#07070d] border border-[#121222] rounded-2xl p-6 lg:p-8" onsubmit="handleDiscordFormSubmit(event)">
+        <input type="hidden" id="discord-form-id">
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Nama Server / Komunitas</label>
+          <input type="text" id="discord-form-name" placeholder="Contoh: Roblox Garuda Indonesia" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Deskripsi Singkat</label>
+          <textarea id="discord-form-desc" rows="3" placeholder="Tulis deskripsi singkat server ini... (opsional)" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Thumbnail / Banner URL</label>
+          <input type="url" id="discord-form-image" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Link Undangan Discord</label>
+          <input type="url" id="discord-form-link" placeholder="https://discord.gg/xxxxxxx" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div class="pt-4 border-t border-[#121222] flex gap-3">
+          <button type="button" onclick="closeDiscordSidebar()" class="w-1/2 bg-zinc-900/50 hover:bg-zinc-800 text-[#a1a1aa] font-bold py-3.5 rounded-xl text-[10px] uppercase tracking-widest">Batal</button>
+          <button type="submit" class="w-1/2 bg-gradient-to-r from-[#5865F2] to-[#7289DA] text-white font-black py-3.5 rounded-xl shadow-lg shadow-indigo-900/20 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span id="discord-sidebar-submit-btn-text">Terbitkan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- ======================= END HALAMAN FORM DISCORD ======================= -->
+
+
+<!-- ======================= HALAMAN: FORM MAP ROBLOX (TAMBAH/EDIT) ======================= -->
+<div id="page-maps-form" class="app-page">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header halaman form map -->
+    <div class="border-b border-[#11111a] px-6 lg:px-12 py-4">
+      <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <button onclick="closeMapSidebar()" class="flex items-center gap-2 text-[#a1a1aa] hover:text-white transition-colors text-xs font-black uppercase tracking-widest">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+        </button>
+        <div class="flex items-center gap-2 bg-red-950/40 border border-red-500/30 py-1.5 px-3 rounded-xl">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span class="text-[10px] text-red-400 font-black tracking-wider uppercase">Mode Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-3xl mx-auto w-full px-6 lg:px-12 py-10">
+      <div class="mb-8">
+        <h3 id="map-page-action-title" class="text-2xl font-black text-white uppercase tracking-tight flex items-center gap-2.5">
+          <i class="fa-solid fa-map-location-dot text-amber-500"></i>
+          Tambah Map Roblox
+        </h3>
+        <p class="text-[10px] text-[#10b981] font-bold mt-2 uppercase tracking-widest">
+          Mode Admin Aktif • Tersimpan ke Firestore
+        </p>
+      </div>
+
+      <form id="map-form" class="space-y-5 bg-[#07070d] border border-[#121222] rounded-2xl p-6 lg:p-8" onsubmit="handleMapFormSubmit(event)">
+        <input type="hidden" id="map-form-id">
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Nama Map / Judul Game</label>
+          <input type="text" id="map-form-name" placeholder="Contoh: Nusantara RP" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Deskripsi Singkat</label>
+          <textarea id="map-form-desc" rows="3" placeholder="Tulis deskripsi singkat map ini... (opsional)" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Thumbnail / Banner URL</label>
+          <input type="url" id="map-form-image" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Link Map Roblox (roblox.com/games/...)</label>
+          <input type="url" id="map-form-link" placeholder="https://www.roblox.com/games/xxxxxxx" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div class="pt-4 border-t border-[#121222] flex gap-3">
+          <button type="button" onclick="closeMapSidebar()" class="w-1/2 bg-zinc-900/50 hover:bg-zinc-800 text-[#a1a1aa] font-bold py-3.5 rounded-xl text-[10px] uppercase tracking-widest">Batal</button>
+          <button type="submit" class="w-1/2 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black py-3.5 rounded-xl shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span id="map-sidebar-submit-btn-text">Terbitkan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- ======================= END HALAMAN FORM MAP ROBLOX ======================= -->
+
+
+<!-- ======================= HALAMAN: FORM KOMUNITAS ROBLOX (TAMBAH/EDIT) ======================= -->
+<div id="page-robloxcommunity-form" class="app-page">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header halaman form komunitas roblox -->
+    <div class="border-b border-[#11111a] px-6 lg:px-12 py-4">
+      <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <button onclick="closeRobloxCommunitySidebar()" class="flex items-center gap-2 text-[#a1a1aa] hover:text-white transition-colors text-xs font-black uppercase tracking-widest">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+        </button>
+        <div class="flex items-center gap-2 bg-red-950/40 border border-red-500/30 py-1.5 px-3 rounded-xl">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span class="text-[10px] text-red-400 font-black tracking-wider uppercase">Mode Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-3xl mx-auto w-full px-6 lg:px-12 py-10">
+      <div class="mb-8">
+        <h3 id="robloxcommunity-page-action-title" class="text-2xl font-black text-white uppercase tracking-tight flex items-center gap-2.5">
+          <i class="fa-solid fa-cubes text-amber-500"></i>
+          Tambah Komunitas Roblox
+        </h3>
+        <p class="text-[10px] text-[#10b981] font-bold mt-2 uppercase tracking-widest">
+          Mode Admin Aktif • Tersimpan ke Firestore
+        </p>
+      </div>
+
+      <form id="robloxcommunity-form" class="space-y-5 bg-[#07070d] border border-[#121222] rounded-2xl p-6 lg:p-8" onsubmit="handleRobloxCommunityFormSubmit(event)">
+        <input type="hidden" id="robloxcommunity-form-id">
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Nama Group / Komunitas</label>
+          <input type="text" id="robloxcommunity-form-name" placeholder="Contoh: Roblox Garuda Indonesia" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Deskripsi Singkat</label>
+          <textarea id="robloxcommunity-form-desc" rows="3" placeholder="Tulis deskripsi singkat komunitas ini... (opsional)" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Thumbnail / Banner URL</label>
+          <input type="url" id="robloxcommunity-form-image" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Link Komunitas Roblox (roblox.com/communities/...)</label>
+          <input type="url" id="robloxcommunity-form-link" placeholder="https://www.roblox.com/id/communities/xxxxxxx" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div class="pt-4 border-t border-[#121222] flex gap-3">
+          <button type="button" onclick="closeRobloxCommunitySidebar()" class="w-1/2 bg-zinc-900/50 hover:bg-zinc-800 text-[#a1a1aa] font-bold py-3.5 rounded-xl text-[10px] uppercase tracking-widest">Batal</button>
+          <button type="submit" class="w-1/2 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black py-3.5 rounded-xl shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span id="robloxcommunity-sidebar-submit-btn-text">Terbitkan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- ======================= END HALAMAN FORM KOMUNITAS ROBLOX ======================= -->
+
+
+<!-- ======================= HALAMAN: FORM VIDEO (TAMBAH/EDIT) ======================= -->
+<div id="page-videos-form" class="app-page">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header halaman form video -->
+    <div class="border-b border-[#11111a] px-6 lg:px-12 py-4">
+      <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <button onclick="closeVideoSidebar()" class="flex items-center gap-2 text-[#a1a1aa] hover:text-white transition-colors text-xs font-black uppercase tracking-widest">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+        </button>
+        <div class="flex items-center gap-2 bg-red-950/40 border border-red-500/30 py-1.5 px-3 rounded-xl">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span class="text-[10px] text-red-400 font-black tracking-wider uppercase">Mode Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-3xl mx-auto w-full px-6 lg:px-12 py-10">
+      <div class="mb-8">
+        <h3 id="video-page-action-title" class="text-2xl font-black text-white uppercase tracking-tight flex items-center gap-2.5">
+          <i class="fa-brands fa-youtube text-amber-500"></i>
+          Tambah Video
+        </h3>
+        <p class="text-[10px] text-[#10b981] font-bold mt-2 uppercase tracking-widest">
+          Mode Admin Aktif • Tersimpan ke Firestore
+        </p>
+      </div>
+
+      <form id="video-form" class="space-y-5 bg-[#07070d] border border-[#121222] rounded-2xl p-6 lg:p-8" onsubmit="handleVideoFormSubmit(event)">
+        <input type="hidden" id="video-form-id">
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Judul Video</label>
+          <input type="text" id="video-form-title" placeholder="Contoh: Tutorial Bikin Script Fishing" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Sumber Video</label>
+          <select id="video-form-source" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+            <option value="channel">📺 SUBSCRIBE</option>
+            <option value="random">🔀 Random dari YouTube</option>
+            <option value="laguvavorit">🎶 LAGU VAVORIT</option>
+            <option value="ANIME">📺 ANIME</option>
+            <option value="lagu">🎶 LAGU</option>
+            <option value="lagusaatkautelahmengerti">🎶 LAGU SAAT KAU TELAH MENGERTI</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Deskripsi Singkat</label>
+          <textarea id="video-form-desc" rows="3" placeholder="Tulis deskripsi singkat video ini... (opsional)" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-black text-[#71717a] mb-2 uppercase tracking-widest">Link Video YouTube</label>
+          <input type="url" id="video-form-link" placeholder="https://www.youtube.com/watch?v=xxxxxxx" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 transition-colors" required>
+          <p class="text-[9px] text-[#71717a] mt-1.5">Tempel link biasa (watch?v=... atau youtu.be/...), thumbnail-nya otomatis kedetek dan diklik langsung buka ke YouTube.</p>
+        </div>
+
+        <div class="pt-4 border-t border-[#121222] flex gap-3">
+          <button type="button" onclick="closeVideoSidebar()" class="w-1/2 bg-zinc-900/50 hover:bg-zinc-800 text-[#a1a1aa] font-bold py-3.5 rounded-xl text-[10px] uppercase tracking-widest">Batal</button>
+          <button type="submit" class="w-1/2 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black py-3.5 rounded-xl shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span id="video-sidebar-submit-btn-text">Terbitkan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- ======================= END HALAMAN FORM VIDEO ======================= -->
+
+
+  <!-- Application Modules scripts -->
+  <script type="module">
+    // ============================================================
+    // FIREBASE SETUP - WAJIB DIISI (lihat PANDUAN_FIREBASE.md)
+    // ============================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithPopup, signInWithEmailAndPassword,
+      createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, FacebookAuthProvider, signOut,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, updateDoc, increment, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ⚠️ GANTI DENGAN CONFIG ASLI KAMU DARI FIREBASE CONSOLE
+    // (Project settings -> Your apps -> SDK setup and configuration)
+    // JANGAN pakai contoh di panduan, itu cuma ilustrasi!
+    const firebaseConfig = {
+      apiKey: "AIzaSyDPrdHK8M89zEV2Ljqg92HIMxZkMRTWX7Q",
+      authDomain: "neosantara-dev-center.firebaseapp.com",
+      projectId: "neosantara-dev-center",
+      storageBucket: "neosantara-dev-center.firebasestorage.app",
+      messagingSenderId: "339316545798",
+      appId: "1:339316545798:web:da78abb55b6bba17db6687"
+    };
+
+    // Email akun Firebase Authentication kamu (yang kamu buat di step 4 panduan)
+    const OWNER_EMAIL = "aldian6541@gmail.com";
+
+    const fbApp = initializeApp(firebaseConfig);
+    const auth = getAuth(fbApp);
+    const db = getFirestore(fbApp);
+    const SITE_DOC_REF = doc(db, "siteData", "main");
+
+    // ============================================================
+    // KONFIGURASI DISCORD (tetap manual OAuth, Firebase gak native support Discord)
+    // ============================================================
+    const DISCORD_CLIENT_ID = "GANTI_DENGAN_DISCORD_CLIENT_ID_ASLI";
+    const OAUTH_REDIRECT_URI = window.location.origin + window.location.pathname;
+
+    // ============================================================
+    // URL RAHASIA UNTUK LOGIN OWNER CEPAT
+    // Password di bawah harus SAMA PERSIS dengan password akun Firebase owner kamu
+    // ============================================================
+    const SECRET_OWNER_KEY = "aldian6541RI2-admin-access";
+    const OWNER_QUICK_PASSWORD = "aldian6541RI2";
+
+    // ⚠️ GANTI DENGAN LINK PNG BANNER STATISTIK KAMU (dipasang di atas kotak statistik
+    // halaman Info Developer). Kosongkan ("") kalau gak mau pakai banner.
+    const BANNER_STATS_INFO_URL = "https://i.ibb.co.com/C39HF0LS/Screenshot-2026-02-26-001821.png";
+
+    // Default Fallback Data (dipakai sebelum Firestore pernah diisi)
+    const INITIAL_ASSETS = [
+      {
+        id: 1,
+        name: "Script Anti-Lag Premium V2 (Optimasi Mobile)",
+        category: "script",
+        description: "Script performa tinggi untuk mendeteksi perangkat mobile low-end. Secara dinamis mereduksi efek visual, partikel, serta render distance agar server tetap stabil dan anti-lag tanpa mengorbankan keindahan map.",
+        robloxLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA",
+        mediafireLink: "https://www.mediafire.com/file/al6oxd7poazo1zt/All-In-One_Community_Fishing_Kit_V3_by_aldiangeming6541.rbxm/file",
+        scriptCode: "-- // ALDIAN DEV CENTER: Anti-Lag Optimizer V2\n-- Optimasi Frame Rate Mobile & Low-End PC\nlocal UserInputService = game:GetService(\"UserInputService\")\nlocal isMobile = UserInputService.TouchEnabled\n\nlocal function optimizeMap() \n  if isMobile then\n    settings().Rendering.QualityLevel = 1\n    for _, item in pairs(workspace:GetDescendants()) do \n      if item:IsA(\"ParticleEmitter\") or item:IsA(\"Smoke\") or item:IsA(\"Sparkles\") then \n        item.Enabled = false \n      end \n    end\n    print(\"[-] Device Mobile Terdeteksi: Optimalisasi Keaktifan Visual Aktif!\")\n  end\nend\noptimizeMap()",
+        image: "https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?auto=format&fit=crop&q=80&w=600"
+      },
+      {
+        id: 2,
+        name: "Aset Gapura Agung Majapahit PBR",
+        category: "model",
+        description: "Model 3D Gapura Majapahit dengan detail tekstur PBR berkualitas tinggi (4K). Dioptimalkan dengan LOD (Level of Detail) yang sangat pas untuk map bertema kebudayaan Nusantara.",
+        robloxLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA",
+        mediafireLink: "https://www.mediafire.com/file/al6oxd7poazo1zt/All-In-One_Community_Fishing_Kit_V3_by_aldiangeming6541.rbxm/file",
+        scriptCode: "-- // Aset Model Gapura Majapahit\n-- Pastikan mengaktifkan StreamingEnabled di workspace agar model terpanggil secara efisien\nprint(\"[+] Gapura Majapahit Model PBR Loaded Successfully!\")",
+        image: "https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&q=80&w=600"
+      },
+      {
+        id: 3,
+        name: "All-In-One Fishing System V3",
+        category: "sistem",
+        description: "Sistem memancing modular lengkap dengan UI interaktif, kustomisasi umpan, leaderboard otomatis, penyimpanan data (DataStore) aman, dan sistem anti-exploit.",
+        robloxLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA",
+        mediafireLink: "https://www.mediafire.com/file/al6oxd7poazo1zt/All-In-One_Community_Fishing_Kit_V3_by_aldiangeming6541.rbxm/file",
+        scriptCode: "-- // All-In-One Fishing Script Server-Side\nlocal FishingKit = {}\nFishingKit.Version = \"3.0.4\"\n\nfunction FishingKit.Init()\n  print(\"[*] Fishing System V3 Online & Secured!\")\n  -- Logic untuk pancingan dan inventory ikan\nend\n\nreturn FishingKit",
+        image: "https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&q=80&w=600"
+      },
+      {
+        id: 4,
+        name: "All-In-One Fishing System V3",
+        category: "plugin",
+        description: "Sistem memancing modular lengkap dengan UI interaktif, kustomisasi umpan, leaderboard otomatis, penyimpanan data (DataStore) aman, dan sistem anti-exploit.",
+        robloxLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA",
+        mediafireLink: "https://www.mediafire.com/file/al6oxd7poazo1zt/All-In-One_Community_Fishing_Kit_V3_by_aldiangeming6541.rbxm/file",
+        scriptCode: "-- // All-In-One Fishing Script Server-Side\nlocal FishingKit = {}\nFishingKit.Version = \"3.0.4\"\n\nfunction FishingKit.Init()\n  print(\"[*] Fishing System V3 Online & Secured!\")\n  -- Logic untuk pancingan dan inventory ikan\nend\n\nreturn FishingKit",
+        image: "https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&q=80&w=600"
+      },
+      {
+        id: 5,
+        name: "All-In-One Fishing System V3",
+        category: "random",
+        description: "Sistem memancing modular lengkap dengan UI interaktif, kustomisasi umpan, leaderboard otomatis, penyimpanan data (DataStore) aman, dan sistem anti-exploit.",
+        robloxLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA",
+        mediafireLink: "https://www.mediafire.com/file/al6oxd7poazo1zt/All-In-One_Community_Fishing_Kit_V3_by_aldiangeming6541.rbxm/file",
+        scriptCode: "-- // All-In-One Fishing Script Server-Side\nlocal FishingKit = {}\nFishingKit.Version = \"3.0.4\"\n\nfunction FishingKit.Init()\n  print(\"[*] Fishing System V3 Online & Secured!\")\n  -- Logic untuk pancingan dan inventory ikan\nend\n\nreturn FishingKit",
+        image: "https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&q=80&w=600"
+      },
+      {
+        id: 6,
+        name: "All-In-One Fishing System V3",
+        category: "kit sistem",
+        description: "Sistem memancing modular lengkap dengan UI interaktif, kustomisasi umpan, leaderboard otomatis, penyimpanan data (DataStore) aman, dan sistem anti-exploit.",
+        robloxLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA",
+        mediafireLink: "https://www.mediafire.com/file/al6oxd7poazo1zt/All-In-One_Community_Fishing_Kit_V3_by_aldiangeming6541.rbxm/file",
+        scriptCode: "-- // All-In-One Fishing Script Server-Side\nlocal FishingKit = {}\nFishingKit.Version = \"3.0.4\"\n\nfunction FishingKit.Init()\n  print(\"[*] Fishing System V3 Online & Secured!\")\n  -- Logic untuk pancingan dan inventory ikan\nend\n\nreturn FishingKit",
+        image: "https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&q=80&w=600"
+      }
+    ];
+
+    const INITIAL_DISCORD = [
+      {
+        id: 1,
+        name: "Roblox Garuda Indonesia",
+        description: "Server resmi komunitas developer Roblox Garuda Nusantara. Diskusi, showcase karya, dan info update aset terbaru.",
+        image: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80&w=600",
+        inviteLink: "https://discord.gg/gyuYbP68XK"
+      }
+    ];
+
+    const INITIAL_MAPS = [
+      {
+        id: 1,
+        name: "Nusantara RP",
+        description: "Map hangout/roleplay bertema Indonesia. Jelajahi berbagai lokasi khas Nusantara bareng komunitas!",
+        image: "https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&q=80&w=600",
+        mapLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA"
+      }
+    ];
+
+    const INITIAL_ROBLOX_COMMUNITY = [
+      {
+        id: 1,
+        name: "Roblox Garuda Indonesia",
+        description: "Group / komunitas resmi Roblox Garuda Nusantara. Gabung untuk update rilis map, event, dan showcase karya komunitas.",
+        image: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80&w=600",
+        communityLink: "https://www.roblox.com/id/communities/51989062/ROBLOX-GARUDA-INDONESIA"
+      }
+    ];
+
+    const INITIAL_VIDEOS = [
+      {
+        id: 1,
+        title: "Tutorial Cara Pasang Free System & Model Shark",
+        source: "channel",
+        description: "Panduan lengkap instalasi file .RBXM dan integrasi Lua Script ke map Roblox kamu.",
+        videoLink: "https://www.youtube.com/watch?v=mQVn1nT_Y8o"
+      }
+    ];
+
+    const DEFAULT_SITE_TEXT = {
+      heroTitle: "ALDIAN DEV CENTER",
+      heroSubtitle: "ROBLOX GARUDA INDONESIA",
+      heroBannerTitle: "INDONESIA VIRTUAL 2.0",
+      heroDesc: "Selamat datang di ziro-style hub resources gratis terbesar untuk kreator Roblox Indonesia. Dapatkan akses bebas ke koleksi model 3D Nusantara, sistem gameplay modular, dan optimasi script anti-lag buatan anak bangsa. Mari bangun game karya Indonesia terbaik!",
+      tutorialHeading: "TUTORIAL CARA PASANG FREE SYSTEM",
+      tutorialSub: "Tonton video dokumentasi resmi dari RBLX GACHA LIFE INDONESIA untuk memahami langkah instalasi file .RBXM dan integrasi Lua Script ke map buatanmu. Jangan lupa dukung dengan Subscribe, Like, & Share!"
+    };
+
+    // State Variables (sekarang diisi dari Firestore, bukan localStorage)
+    let assets = INITIAL_ASSETS;
+    let discordCommunities = INITIAL_DISCORD;
+    let mapsData = INITIAL_MAPS;
+    let robloxCommunityData = INITIAL_ROBLOX_COMMUNITY;
+    let videosData = INITIAL_VIDEOS;
+    let totalLoginCount = 0;
+    let siteText = DEFAULT_SITE_TEXT;
+    let firestoreReady = false;
+
+    // Auth States
+    let isLoggedIn = false;        // true kalau akun Firebase yang login emailnya = OWNER_EMAIL
+    let isVisitorLoggedIn = false; // true untuk tamu (Google/Facebook non-owner, atau Discord kosmetik)
+    let loggedInVisitorName = '';
+
+    let activeTab = 'all';
+    let viewingScriptId = null;
+    let deletingAssetId = null;
+    let deletingDiscordId = null;
+    let deletingMapId = null;
+    let deletingRobloxCommunityId = null;
+    let deletingVideoId = null;
+    let activeVideoTab = 'all';
+    let deleteTargetType = 'asset';
+    let secretClicks = 0;
+
+    let audioCtx;
+    function playTerminalSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'tick') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.04);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.04);
+        } else if (type === 'denied') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else if (type === 'granted') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16);
+          osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.24);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.45);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.45);
+        }
+      } catch (e) {}
+    }
+
+    // Terjemahin kode error Firebase jadi pesan yang gampang dimengerti
+    function translateFirebaseError(err) {
+      const code = err && err.code ? err.code : '';
+      const map = {
+        'auth/invalid-email': 'Format email gak valid.',
+        'auth/user-not-found': 'Akun dengan email ini belum terdaftar di Firebase Authentication.',
+        'auth/wrong-password': 'Password salah.',
+        'auth/invalid-credential': 'Email atau password salah (atau akun belum dibuat).',
+        'auth/too-many-requests': 'Terlalu banyak percobaan gagal. Coba lagi beberapa menit lagi.',
+        'auth/operation-not-allowed': 'Provider Email/Password belum diaktifkan di Firebase Console (Authentication → Sign-in method).',
+        'auth/network-request-failed': 'Gagal konek ke Firebase. Cek koneksi internet kamu.',
+        'auth/invalid-api-key': 'API Key di firebaseConfig salah/belum diganti dari contoh.',
+        'auth/configuration-not-found': 'Fitur Authentication belum diaktifkan di Firebase Console. Buka Build → Authentication → klik "Get started", lalu aktifkan Email/Password dan Google.',
+        'auth/unauthorized-domain': 'Domain ini belum ditambahkan ke Authorized domains di Firebase Console.',
+        'auth/popup-closed-by-user': 'Popup login ditutup sebelum selesai.',
+        'auth/email-already-in-use': 'Email ini sudah terdaftar, coba Masuk bukan Daftar.',
+        'auth/weak-password': 'Password terlalu pendek, minimal 6 karakter.'
+      };
+      return map[code] || (code ? `Error Firebase: ${code}` : (err && err.message ? err.message : 'Terjadi kesalahan tidak dikenal.'));
+    }
+
+    // ============================================================
+    // FIRESTORE - simpan & baca data secara real-time
+    // ============================================================
+    async function saveSiteData() {
+      try {
+        await setDoc(SITE_DOC_REF, { assets, discordCommunities, mapsData, robloxCommunityData, videosData, siteText }, { merge: true });
+      } catch (e) {
+        console.error('Gagal simpan ke Firestore:', e);
+        showNotification('⚠️ Gagal menyimpan: ' + translateFirebaseError(e));
+      }
+    }
+
+    onSnapshot(SITE_DOC_REF, (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        assets = data.assets || INITIAL_ASSETS;
+        discordCommunities = data.discordCommunities || INITIAL_DISCORD;
+        mapsData = data.mapsData || INITIAL_MAPS;
+        robloxCommunityData = data.robloxCommunityData || INITIAL_ROBLOX_COMMUNITY;
+        videosData = data.videosData || INITIAL_VIDEOS;
+        siteText = data.siteText || DEFAULT_SITE_TEXT;
+        totalLoginCount = data.totalLoginCount || 0;
+      }
+      firestoreReady = true;
+      updateUI();
+    }, (err) => {
+      console.error('Gagal baca data dari Firestore:', err);
+      showNotification('⚠️ Gagal terhubung ke database: ' + translateFirebaseError(err));
+    });
+
+    // Nambah counter "Total Login" tiap ada login/daftar sukses (owner ATAUPUN visitor).
+    // Dipanggil terpisah dari saveSiteData supaya nambahnya atomik (aman dipanggil bersamaan
+    // oleh banyak orang sekaligus) dan gak bentrok sama data lain yang lagi disimpan.
+    async function incrementLoginCount() {
+      try {
+        await updateDoc(SITE_DOC_REF, { totalLoginCount: increment(1) });
+      } catch (e) {
+        console.error('Gagal update total login:', e);
+      }
+    }
+
+    // ============================================================
+    // GOOGLE & FACEBOOK SIGN-IN - lewat Firebase Auth langsung (real popup akun asli)
+    // ============================================================
+    function handleGoogleSignIn() {
+      showNotification('Login Google sedang tidak diaktifkan. Silakan pakai Email/Password.');
+    }
+
+    function handleFacebookSignIn() {
+      showNotification('Login Facebook sedang tidak diaktifkan.');
+    }
+
+    function handleDiscordSignIn() {
+      showNotification('Login Discord sedang tidak diaktifkan.');
+    }
+
+    function cleanUrlHash() {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+
+    function showOAuthLoadingOverlay(providerLabel, subtext) {
+      const overlay = document.getElementById('hologram-loading-overlay');
+      document.getElementById('loading-overlay-title').innerText = 'MENGHUBUNGKAN ' + providerLabel + '...';
+      document.getElementById('loading-overlay-subtext').innerText = subtext;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function hideOAuthLoadingOverlay() {
+      const overlay = document.getElementById('hologram-loading-overlay');
+      overlay.classList.remove('flex');
+      overlay.classList.add('hidden');
+    }
+
+    // ============================================================
+    // EMAIL/PASSWORD - sekarang beneran akun Firebase (bukan simulasi lagi)
+    // ============================================================
+    // Tombol mata buat lihat/sembunyikan password
+    function toggleShowPassword(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      const icon = btnEl.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+    window.toggleShowPassword = toggleShowPassword;
+
+    function handleEmailLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('visitor-email').value;
+      const password = document.getElementById('visitor-password').value;
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => { toggleModal('visitor-login-modal', false); incrementLoginCount(); })
+        .catch((err) => {
+          console.error(err);
+          showNotification('⚠️ ' + translateFirebaseError(err));
+        });
+    }
+
+    function handleForgotPasswordModal(event) {
+      event.preventDefault();
+      const email = document.getElementById('reset-password-email').value.trim();
+      if (!email) {
+        showNotification('⚠️ Isi dulu alamat email kamu.');
+        return;
+      }
+      sendPasswordResetEmail(auth, email)
+        .then(() => {
+          toggleModal('reset-password-modal', false);
+          document.getElementById('reset-password-form').reset();
+          showNotification('📧 Link reset password sudah dikirim ke ' + email + '. Cek inbox/folder spam.');
+        })
+        .catch((err) => {
+          console.error(err);
+          showNotification('⚠️ ' + translateFirebaseError(err));
+        });
+    }
+    window.handleForgotPasswordModal = handleForgotPasswordModal;
+
+    function handleEmailRegister(event) {
+      event.preventDefault();
+      const email = document.getElementById('register-email').value;
+      const password = document.getElementById('register-password').value;
+      const username = document.getElementById('register-username').value;
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((cred) => {
+          // Simpan username yang diketik sebagai nama tampilan akun,
+          // biar badge tamu nanti keluar dari sini, bukan dari email
+          return updateProfile(cred.user, { displayName: username });
+        })
+        .then(() => {
+          toggleModal('visitor-login-modal', false);
+          isVisitorLoggedIn = true;
+          isLoggedIn = false;
+          loggedInVisitorName = username.toUpperCase();
+          showNotification(`👋 Akun berhasil dibuat! Selamat datang, ${username.toUpperCase()}`);
+          incrementLoginCount();
+          updateUI();
+        })
+        .catch((err) => {
+          console.error(err);
+          showNotification('⚠️ Gagal daftar akun: ' + translateFirebaseError(err));
+        });
+    }
+
+    // Terminal backdoor - sekarang minta EMAIL + PASSWORD Firebase asli owner
+    function handleTerminalAdminSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-username').value;
+      const pass = document.getElementById('login-password').value;
+      signInWithEmailAndPassword(auth, email, pass)
+        .then(() => {
+          toggleModal('login-modal', false);
+          incrementLoginCount();
+        })
+        .catch((err) => {
+          console.error(err);
+          playTerminalSound('denied');
+          const errMsgEl = document.getElementById('login-error-msg');
+          errMsgEl.querySelector('span').innerText = 'ACCESS DENIED: ' + translateFirebaseError(err);
+          errMsgEl.classList.remove('hidden');
+        });
+    }
+
+    // Decryption matrix loader logs generator
+    function startTerminalBootSequence() {
+      const screen = document.getElementById('terminal-screen-output');
+      screen.innerHTML = '<p class="text-zinc-600 animate-pulse">&gt; SYS_LOADER: SYSTEM KERNEL INITIATION...</p>';
+
+      const logs = [
+        { text: '&gt; CONNECTING ROBLOX GARUDA NUSANTARA MAINFRAME...', delay: 200, color: 'text-zinc-400' },
+        { text: '&gt; BYPASSING FIREWALL ACCESS PORT: [7729]... SUCCESS', delay: 450, color: 'text-emerald-500 font-bold crt-glow-green' },
+        { text: '&gt; KEY DECRYPTION PATTERN ENGAGED. SIGNATURE REQUISITION MANDATORY.', delay: 700, color: 'text-amber-500' },
+        { text: '&gt; CONNECTED. SIGN-IN TO EMERGE VISUAL EDITING SITES OVERLAYS.', delay: 950, color: 'text-red-500 font-semibold' }
+      ];
+
+      logs.forEach(log => {
+        setTimeout(() => {
+          const p = document.createElement('p');
+          p.className = `${log.color} animate-fade-in`;
+          p.innerHTML = log.text;
+          screen.appendChild(p);
+          playTerminalSound('tick');
+        }, log.delay);
+      });
+    }
+
+    function showNotification(message) {
+      const toast = document.getElementById('toast-notif');
+      const msgSpan = document.getElementById('toast-notif-msg');
+      msgSpan.innerText = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.remove('flex');
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+
+    function toggleModal(modalId, show) {
+      const modal = document.getElementById(modalId);
+      if (show) {
+        modal.classList.remove('hidden');
+        if (modalId === 'login-modal') startTerminalBootSequence();
+      } else {
+        modal.classList.add('hidden');
+        if (modalId === 'login-modal') document.getElementById('login-error-msg').classList.add('hidden');
+      }
+    }
+
+    // Proteksi semua link keluar (download aset, join Discord, buka map, tonton video):
+    // kalau belum login (owner ATAUPUN visitor), tampilkan modal Login Diperlukan dulu.
+    // Kalau sudah login (siapapun), langsung buka link di tab baru.
+    function handleProtectedLink(url, message) {
+      if (!url) return;
+      if (isLoggedIn || isVisitorLoggedIn) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        document.getElementById('login-required-text').innerText = message || 'Kamu perlu login untuk mengakses link ini.';
+        toggleModal('login-required-modal', true);
+      }
+    }
+    window.handleProtectedLink = handleProtectedLink;
+
+    function copyToClipboard(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showNotification("📋 Kode Lua Script telah disalin ke clipboard!");
+    }
+
+    function handleLogout() {
+      signOut(auth).catch(() => {});
+      isVisitorLoggedIn = false;
+      loggedInVisitorName = '';
+      try { localStorage.removeItem('aldian_discord_guest'); } catch (e) {}
+      goHome();
+      showNotification("🔒 Sesi berhasil dinonaktifkan.");
+      updateUI();
+    }
+
+    function triggerSecretConsole() {
+      secretClicks++;
+      if (secretClicks >= 2) {
+        secretClicks = 0;
+        toggleModal('login-modal', true);
+      }
+    }
+
+    function startFieldEdit(fieldKey) {
+      if (!isLoggedIn) return;
+      const modal = document.getElementById('text-edit-modal');
+      const inputContainer = document.getElementById('text-edit-input-container');
+      inputContainer.innerHTML = '';
+
+      if (fieldKey === 'heroDesc' || fieldKey === 'tutorialSub') {
+        inputContainer.innerHTML = `<textarea id="text-edit-field-input" rows="5" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors resize-none">${siteText[fieldKey]}</textarea>`;
+      } else {
+        inputContainer.innerHTML = `<input type="text" id="text-edit-field-input" value="${siteText[fieldKey]}" class="w-full bg-[#030306] border border-[#1c1c2f] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">`;
+      }
+
+      document.getElementById('text-edit-save-btn').onclick = async function() {
+        const newVal = document.getElementById('text-edit-field-input').value;
+        siteText[fieldKey] = newVal;
+        await saveSiteData();
+        toggleModal('text-edit-modal', false);
+        showNotification("✏️ Perubahan visual teks berhasil disimpan!");
+        updateUI();
+      };
+
+      toggleModal('text-edit-modal', true);
+    }
+
+    async function handleAssetFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('asset-form-id').value;
+      const name = document.getElementById('asset-form-name').value;
+      const category = document.getElementById('asset-form-category').value;
+      const desc = document.getElementById('asset-form-desc').value;
+      const robloxLink = document.getElementById('asset-form-roblox').value;
+      const mediafireLink = document.getElementById('asset-form-mediafire').value;
+      const scriptCode = document.getElementById('asset-form-script').value;
+      const formImg = document.getElementById('asset-form-image').value.trim();
+      const image = formImg || `https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&q=80&w=600`;
+
+      if (id) {
+        assets = assets.map(a => a.id === parseInt(id) ? {
+          id: parseInt(id), name, category, description: desc, robloxLink, mediafireLink, scriptCode, image
+        } : a);
+        showNotification("✏️ Aset berhasil diperbarui!");
+      } else {
+        const newAsset = { id: Date.now(), name, category, description: desc, robloxLink, mediafireLink, scriptCode, image };
+        assets.unshift(newAsset);
+        showNotification("🚀 Aset baru berhasil ditambahkan!");
+      }
+
+      await saveSiteData();
+      closeSidebar();
+      updateUI();
+    }
+
+    // ============================================================
+    // NAVIGASI HALAMAN - Sistem Multi-Page (Home, Assets, Discord,
+    // Tutorial, Info Dev, Form Aset, Form Discord).
+    // Semua "halaman" adalah div dengan class .app-page di dalam
+    // satu file HTML yang sama; cuma yang class .active yang tampil.
+    // ============================================================
+    const ALL_PAGE_IDS = ['page-home', 'page-assets', 'page-maps', 'page-robloxcommunity', 'page-discord', 'page-tutorial', 'page-infodev', 'page-videos', 'page-form', 'page-discord-form', 'page-maps-form', 'page-robloxcommunity-form', 'page-videos-form'];
+    const NAV_LINK_MAP = { 'assets': 'navlink-assets', 'maps': 'navlink-maps', 'robloxcommunity': 'navlink-robloxcommunity', 'discord': 'navlink-discord', 'tutorial': 'navlink-tutorial', 'infodev': 'navlink-infodev', 'videos': 'navlink-videos' };
+
+    function showPage(pageKey, pushHistory = true) {
+      const targetId = 'page-' + pageKey;
+      ALL_PAGE_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === targetId) el.classList.add('active');
+        else el.classList.remove('active');
+      });
+
+      // Update highlight navbar sesuai halaman aktif
+      Object.entries(NAV_LINK_MAP).forEach(([key, linkId]) => {
+        const link = document.getElementById(linkId);
+        if (!link) return;
+        if (key === pageKey) {
+          link.classList.remove('navlink-inactive');
+          link.classList.add('navlink-active');
+        } else {
+          link.classList.remove('navlink-active');
+          link.classList.add('navlink-inactive');
+        }
+      });
+
+      window.scrollTo(0, 0);
+
+      // Catat perpindahan halaman ke browser history, supaya tombol back/forward
+      // browser bisa dipakai buat pindah halaman tanpa perlu refresh manual.
+      if (pushHistory) {
+        const newHash = '#' + pageKey;
+        if (window.location.hash !== newHash) {
+          history.pushState({ page: pageKey }, '', newHash);
+        }
+      }
+    }
+
+    // Ambil page key dari hash URL saat ini (dipakai saat load awal & tombol back/forward)
+    function getPageKeyFromHash() {
+      const key = window.location.hash.replace('#', '');
+      return (key && ALL_PAGE_IDS.includes('page-' + key)) ? key : 'home';
+    }
+
+    // Dengarkan tombol back/forward browser: pindah halaman tanpa nambah history baru
+    window.addEventListener('popstate', (e) => {
+      const key = (e.state && e.state.page) ? e.state.page : getPageKeyFromHash();
+      showPage(key, false);
+    });
+
+    // ============================================================
+    // NAVIGASI PANAH KIRI/KANAN (KEYBOARD) - Home -> Assets -> Maps ->
+    // Discord -> Tutorial -> InfoDev -> Videos, dan sebaliknya.
+    // Cuma aktif kalau bukan lagi ngetik di input/textarea, dan bukan
+    // lagi di halaman form (biar gak nyasar pas isi form).
+    // ============================================================
+    const MAIN_PAGE_ORDER = ['home', 'assets', 'maps', 'robloxcommunity', 'discord', 'tutorial', 'infodev', 'videos'];
+
+    function getCurrentMainPageKey() {
+      const activeMain = MAIN_PAGE_ORDER.find(key => {
+        const el = document.getElementById('page-' + key);
+        return el && el.classList.contains('active');
+      });
+      return activeMain || null;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+      // Jangan ganggu kalau lagi ngetik di form field manapun
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      const currentKey = getCurrentMainPageKey();
+      if (!currentKey) return; // lagi di halaman form, jangan pindah
+
+      const idx = MAIN_PAGE_ORDER.indexOf(currentKey);
+      let nextIdx = idx;
+      if (e.key === 'ArrowRight') nextIdx = Math.min(idx + 1, MAIN_PAGE_ORDER.length - 1);
+      if (e.key === 'ArrowLeft') nextIdx = Math.max(idx - 1, 0);
+
+      if (nextIdx !== idx) {
+        showPage(MAIN_PAGE_ORDER[nextIdx]);
+      }
+    });
+
+    function goHome() {
+      showPage('home');
+    }
+
+    // Dipakai oleh link navbar & tombol "Explore Catalog": pindah ke halaman lain sepenuhnya
+    function navToPage(event, pageKey) {
+      if (event) event.preventDefault();
+      showPage(pageKey);
+      return false;
+    }
+
+    function openSidebar(assetId = null) {
+      document.getElementById('asset-form').reset();
+      document.getElementById('asset-form-id').value = '';
+
+      if (assetId) {
+        const asset = assets.find(a => a.id === assetId);
+        if (asset) {
+          document.getElementById('form-page-action-title').innerHTML = `<i class="fa-solid fa-lock-open text-amber-500"></i> Edit Aset Roblox`;
+          document.getElementById('sidebar-submit-btn-text').innerText = "Simpan Perubahan";
+          document.getElementById('asset-form-id').value = asset.id;
+          document.getElementById('asset-form-name').value = asset.name;
+          document.getElementById('asset-form-category').value = asset.category;
+          document.getElementById('asset-form-desc').value = asset.description;
+          document.getElementById('asset-form-roblox').value = asset.robloxLink || '';
+          document.getElementById('asset-form-mediafire').value = asset.mediafireLink || '';
+          document.getElementById('asset-form-script').value = asset.scriptCode || '';
+          document.getElementById('asset-form-image').value = asset.image || '';
+        }
+      } else {
+        document.getElementById('form-page-action-title').innerHTML = `<i class="fa-solid fa-plus text-amber-500"></i> Sisipkan Model Baru`;
+        document.getElementById('sidebar-submit-btn-text').innerText = "Terbitkan";
+      }
+
+      showPage('form');
+    }
+
+    function closeSidebar() {
+      goHome();
+    }
+
+    function confirmDelete(assetId) {
+      const asset = assets.find(a => a.id === assetId);
+      if (asset) {
+        deletingAssetId = assetId;
+        deleteTargetType = 'asset';
+        document.getElementById('delete-modal-text').innerHTML = `Apakah Anda yakin ingin menghapus aset <strong>${asset.name}</strong> secara permanen? Tindakan ini tidak dapat dibatalkan.`;
+        toggleModal('delete-modal', true);
+      }
+    }
+
+    function confirmDeleteDiscord(discordId) {
+      const item = discordCommunities.find(d => d.id === discordId);
+      if (item) {
+        deletingDiscordId = discordId;
+        deleteTargetType = 'discord';
+        document.getElementById('delete-modal-text').innerHTML = `Apakah Anda yakin ingin menghapus komunitas <strong>${item.name}</strong> secara permanen? Tindakan ini tidak dapat dibatalkan.`;
+        toggleModal('delete-modal', true);
+      }
+    }
+
+    function confirmDeleteMap(mapId) {
+      const item = mapsData.find(m => m.id === mapId);
+      if (item) {
+        deletingMapId = mapId;
+        deleteTargetType = 'map';
+        document.getElementById('delete-modal-text').innerHTML = `Apakah Anda yakin ingin menghapus map <strong>${item.name}</strong> secara permanen? Tindakan ini tidak dapat dibatalkan.`;
+        toggleModal('delete-modal', true);
+      }
+    }
+
+    function confirmDeleteVideo(videoId) {
+      const item = videosData.find(v => v.id === videoId);
+      if (item) {
+        deletingVideoId = videoId;
+        deleteTargetType = 'video';
+        document.getElementById('delete-modal-text').innerHTML = `Apakah Anda yakin ingin menghapus video <strong>${item.title}</strong> secara permanen? Tindakan ini tidak dapat dibatalkan.`;
+        toggleModal('delete-modal', true);
+      }
+    }
+
+    function confirmDeleteRobloxCommunity(communityId) {
+      const item = robloxCommunityData.find(c => c.id === communityId);
+      if (item) {
+        deletingRobloxCommunityId = communityId;
+        deleteTargetType = 'robloxcommunity';
+        document.getElementById('delete-modal-text').innerHTML = `Apakah Anda yakin ingin menghapus komunitas <strong>${item.name}</strong> secara permanen? Tindakan ini tidak dapat dibatalkan.`;
+        toggleModal('delete-modal', true);
+      }
+    }
+
+    document.getElementById('confirm-delete-btn').onclick = async function() {
+      if (deleteTargetType === 'discord' && deletingDiscordId) {
+        discordCommunities = discordCommunities.filter(d => d.id !== deletingDiscordId);
+        deletingDiscordId = null;
+        await saveSiteData();
+        toggleModal('delete-modal', false);
+        showNotification("🗑️ Komunitas Discord telah dihapus permanen!");
+        updateUI();
+        return;
+      }
+      if (deleteTargetType === 'map' && deletingMapId) {
+        mapsData = mapsData.filter(m => m.id !== deletingMapId);
+        deletingMapId = null;
+        await saveSiteData();
+        toggleModal('delete-modal', false);
+        showNotification("🗑️ Map Roblox telah dihapus permanen!");
+        updateUI();
+        return;
+      }
+      if (deleteTargetType === 'robloxcommunity' && deletingRobloxCommunityId) {
+        robloxCommunityData = robloxCommunityData.filter(c => c.id !== deletingRobloxCommunityId);
+        deletingRobloxCommunityId = null;
+        await saveSiteData();
+        toggleModal('delete-modal', false);
+        showNotification("🗑️ Komunitas Roblox telah dihapus permanen!");
+        updateUI();
+        return;
+      }
+      if (deleteTargetType === 'video' && deletingVideoId) {
+        videosData = videosData.filter(v => v.id !== deletingVideoId);
+        deletingVideoId = null;
+        await saveSiteData();
+        toggleModal('delete-modal', false);
+        showNotification("🗑️ Video telah dihapus permanen!");
+        updateUI();
+        return;
+      }
+      if (deletingAssetId) {
+        assets = assets.filter(a => a.id !== deletingAssetId);
+        deletingAssetId = null;
+        await saveSiteData();
+        toggleModal('delete-modal', false);
+        showNotification("🗑️ Aset telah dihapus permanen!");
+        updateUI();
+      }
+    };
+
+    function toggleScriptView(assetId) {
+      viewingScriptId = viewingScriptId === assetId ? null : assetId;
+      renderAssets();
+    }
+
+    function renderAssets() {
+      const grid = document.getElementById('assets-grid-container');
+      grid.innerHTML = '';
+      const filtered = activeTab === 'all' ? assets : assets.filter(a => a.category === activeTab);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center border border-[#121222] rounded-2xl bg-[#07070d]">
+            <i class="fa-solid fa-ban text-4xl text-[#71717a] mb-3"></i>
+            <p class="text-xs font-bold text-[#71717a] uppercase tracking-widest">Tidak ada aset dalam kategori ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(asset => {
+        const isViewingScript = viewingScriptId === asset.id;
+        let cardActions = '';
+        if (isLoggedIn) {
+          cardActions = `
+            <div class="absolute top-4 right-4 z-10 flex gap-2">
+              <button onclick="openSidebar(${asset.id})" class="p-2 bg-yellow-500/20 text-yellow-400 rounded-lg border border-yellow-500/30 hover:bg-yellow-500 hover:text-black transition-all" title="Edit Aset">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button onclick="confirmDelete(${asset.id})" class="p-2 bg-red-500/20 text-red-400 rounded-lg border border-red-500/30 hover:bg-red-500 hover:text-white transition-all" title="Hapus Aset">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        let badgeType = '📦 FREE SISTEM';
+        if (asset.category === 'script') badgeType = '📜 Lua Script';
+        if (asset.category === 'model') badgeType = '📦 FREE_MODELS 3D';
+        if (asset.category === 'sistem') badgeType = '📦 FREE SISTEM';
+        if (asset.category === 'plugin') badgeType = '📦 PLUGIN';
+        if (asset.category === 'random') badgeType = '📦 RENDOM';
+        if (asset.category === 'kit sistem') badgeType = '📦 KIT SISTEM';
+        if (asset.category === 'FISHINGKIT') badgeType = '🦅 KIT FISHING SYSTEM';
+
+        let robloxBtn = '';
+        if (asset.robloxLink) {
+          robloxBtn = `
+            <button onclick="handleProtectedLink('${asset.robloxLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk mengunduh aset ini.')" class="w-full flex items-center justify-between bg-[#0b0b14] hover:bg-[#12121e] text-[#cbd5e1] text-[10px] font-black py-3 px-4 rounded-xl border border-[#1c1c2f] transition-all hover:scale-[1.01] tracking-widest uppercase">
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+                Ambil di Roblox Toko
+              </span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-gray-500"></i>
+            </button>
+          `;
+        }
+
+        let mediafireBtn = '';
+        if (asset.mediafireLink) {
+          mediafireBtn = `
+            <button onclick="handleProtectedLink('${asset.mediafireLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk mengunduh aset ini.')" class="w-full flex items-center justify-between bg-gradient-to-r from-red-600/10 to-red-600/20 hover:from-red-600 hover:to-red-700 hover:text-white text-red-400 hover:shadow-lg hover:shadow-red-600/10 text-[10px] font-black py-3 px-4 rounded-xl border border-red-500/30 transition-all hover:scale-[1.01] tracking-widest uppercase">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                Unduh File (.RBXM) - MediaFire
+              </span>
+              <i class="fa-solid fa-arrow-up-right-from-square opacity-60"></i>
+            </button>
+          `;
+        }
+
+        let luaBlock = '';
+        if (asset.scriptCode) {
+          luaBlock = `
+            <div class="pt-2 space-y-2">
+              <button onclick="toggleScriptView(${asset.id})" class="w-full flex items-center justify-center gap-2 bg-[#09090f] hover:bg-[#12121e] text-[#a1a1aa] text-[10px] font-black py-2.5 px-4 rounded-xl border border-[#1c1c2f] transition-all tracking-widest uppercase">
+                <i class="fa-solid fa-code text-amber-500"></i>
+                ${isViewingScript ? 'Sembunyikan Preview Script' : 'Intip & Salin Kode Lua'}
+              </button>
+              ${isViewingScript ? `
+                <div class="p-4 bg-[#030306] rounded-xl border border-[#1a1a2e] space-y-3 animate-fade-in">
+                  <div class="flex justify-between items-center pb-2 border-b border-[#121222]">
+                    <span class="text-[9px] text-[#71717a] font-mono">LUA CODE BLOCK</span>
+                    <button onclick="copyToClipboard(\`${asset.scriptCode.replace(/`/g, '\\`').replace(/\$/g, '\\$')}\`)" class="flex items-center gap-1 text-[9px] text-[#10b981] bg-[#091e14] py-1 px-2.5 rounded-md border border-[#10b981]/30 font-bold uppercase tracking-wider hover:bg-[#10b981] hover:text-white transition-all">
+                      <i class="fa-solid fa-copy"></i> Salin Kode
+                    </button>
+                  </div>
+                  <pre class="text-[11px] font-mono text-emerald-400 overflow-x-auto p-1 leading-relaxed max-h-48 overflow-y-auto">${asset.scriptCode}</pre>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        grid.innerHTML += `
+          <div class="group bg-[#07070d] border rounded-2xl overflow-hidden transition-all duration-300 hover:translate-y-[-6px] ${isLoggedIn ? 'border-red-600 hover:border-red-500 shadow-xl shadow-red-950/20' : 'border-[#121222] hover:border-[#2b2b3f] hover:shadow-2xl hover:shadow-red-950/5'} relative flex flex-col justify-between">
+            ${cardActions}
+            <div>
+              <div class="h-44 bg-[#030306] relative overflow-hidden flex items-center justify-center border-b border-[#121222]">
+                <img src="${asset.image}" alt="${asset.name}" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute bottom-4 left-4 bg-[#030306]/90 border border-[#1a1a2e] text-[9px] uppercase font-black tracking-widest px-3 py-1.5 rounded-md text-red-400">
+                  ${badgeType}
+                </span>
+              </div>
+              <div class="p-6 space-y-3">
+                <h4 class="text-base font-black text-white leading-snug group-hover:text-red-400 transition-colors uppercase tracking-tight">
+                  ${asset.name}
+                </h4>
+                ${asset.description ? `<p class="text-xs text-[#8e8e93] leading-relaxed">${asset.description}</p>` : ''}
+              </div>
+            </div>
+            <div class="p-6 pt-0 space-y-2.5">
+              ${robloxBtn}
+              ${mediafireBtn}
+              ${luaBlock}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderDiscordCommunities() {
+      const grid = document.getElementById('discord-grid-container');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      if (discordCommunities.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center border border-[#121222] rounded-2xl bg-[#07070d]">
+            <i class="fa-brands fa-discord text-4xl text-[#71717a] mb-3"></i>
+            <p class="text-xs font-bold text-[#71717a] uppercase tracking-widest">Belum ada komunitas Discord.</p>
+          </div>
+        `;
+        return;
+      }
+
+      discordCommunities.forEach(item => {
+        let cardActions = '';
+        if (isLoggedIn) {
+          cardActions = `
+            <div class="absolute top-4 right-4 z-10 flex gap-2">
+              <button onclick="openDiscordSidebar(${item.id})" class="p-2 bg-yellow-500/20 text-yellow-400 rounded-lg border border-yellow-500/30 hover:bg-yellow-500 hover:text-black transition-all" title="Edit Komunitas">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button onclick="confirmDeleteDiscord(${item.id})" class="p-2 bg-red-500/20 text-red-400 rounded-lg border border-red-500/30 hover:bg-red-500 hover:text-white transition-all" title="Hapus Komunitas">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        grid.innerHTML += `
+          <div class="group bg-[#07070d] border rounded-2xl overflow-hidden transition-all duration-300 hover:translate-y-[-6px] ${isLoggedIn ? 'border-[#5865F2] hover:border-indigo-400 shadow-xl shadow-indigo-950/20' : 'border-[#121222] hover:border-[#2b2b3f] hover:shadow-2xl hover:shadow-indigo-950/5'} relative flex flex-col justify-between">
+            ${cardActions}
+            <div>
+              <div class="h-44 bg-[#030306] relative overflow-hidden flex items-center justify-center border-b border-[#121222]">
+                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute bottom-4 left-4 bg-[#030306]/90 border border-[#1a1a2e] text-[9px] uppercase font-black tracking-widest px-3 py-1.5 rounded-md text-[#7289DA] flex items-center gap-1.5">
+                  <i class="fa-brands fa-discord"></i> DISCORD
+                </span>
+              </div>
+              <div class="p-6 space-y-3">
+                <h4 class="text-base font-black text-white leading-snug group-hover:text-indigo-400 transition-colors uppercase tracking-tight">
+                  ${item.name}
+                </h4>
+                ${item.description ? `<p class="text-xs text-[#8e8e93] leading-relaxed">${item.description}</p>` : ''}
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <button onclick="handleProtectedLink('${item.inviteLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk join komunitas Discord ini.')" class="w-full flex items-center justify-between bg-gradient-to-r from-[#5865F2]/10 to-[#5865F2]/20 hover:from-[#5865F2] hover:to-[#7289DA] hover:text-white text-[#7289DA] hover:shadow-lg hover:shadow-indigo-600/20 text-[10px] font-black py-3 px-4 rounded-xl border border-[#5865F2]/30 transition-all hover:scale-[1.01] tracking-widest uppercase">
+                <span class="flex items-center gap-2">
+                  <i class="fa-brands fa-discord"></i>
+                  Gabung Discord
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square opacity-60"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openDiscordSidebar(discordId = null) {
+      document.getElementById('discord-form').reset();
+      document.getElementById('discord-form-id').value = '';
+
+      if (discordId) {
+        const item = discordCommunities.find(d => d.id === discordId);
+        if (item) {
+          document.getElementById('discord-page-action-title').innerHTML = `<i class="fa-brands fa-discord text-[#5865F2]"></i> Edit Komunitas Discord`;
+          document.getElementById('discord-sidebar-submit-btn-text').innerText = "Simpan Perubahan";
+          document.getElementById('discord-form-id').value = item.id;
+          document.getElementById('discord-form-name').value = item.name;
+          document.getElementById('discord-form-desc').value = item.description;
+          document.getElementById('discord-form-image').value = item.image || '';
+          document.getElementById('discord-form-link').value = item.inviteLink || '';
+        }
+      } else {
+        document.getElementById('discord-page-action-title').innerHTML = `<i class="fa-brands fa-discord text-[#5865F2]"></i> Tambah Komunitas Discord`;
+        document.getElementById('discord-sidebar-submit-btn-text').innerText = "Terbitkan";
+      }
+
+      showPage('discord-form');
+    }
+
+    function closeDiscordSidebar() {
+      goHome();
+    }
+
+    async function handleDiscordFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('discord-form-id').value;
+      const name = document.getElementById('discord-form-name').value;
+      const description = document.getElementById('discord-form-desc').value;
+      const formImg = document.getElementById('discord-form-image').value.trim();
+      const inviteLink = document.getElementById('discord-form-link').value.trim();
+      const image = formImg || 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80&w=600';
+
+      if (id) {
+        discordCommunities = discordCommunities.map(d => d.id === parseInt(id) ? {
+          id: parseInt(id), name, description, image, inviteLink
+        } : d);
+        showNotification("✏️ Komunitas Discord berhasil diperbarui!");
+      } else {
+        discordCommunities.unshift({ id: Date.now(), name, description, image, inviteLink });
+        showNotification("🚀 Komunitas Discord baru berhasil ditambahkan!");
+      }
+
+      await saveSiteData();
+      closeDiscordSidebar();
+      updateUI();
+    }
+
+    function renderMaps() {
+      const grid = document.getElementById('maps-grid-container');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      if (mapsData.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center border border-[#121222] rounded-2xl bg-[#07070d]">
+            <i class="fa-solid fa-map-location-dot text-4xl text-[#71717a] mb-3"></i>
+            <p class="text-xs font-bold text-[#71717a] uppercase tracking-widest">Belum ada map Roblox yang dibagikan.</p>
+          </div>
+        `;
+        return;
+      }
+
+      mapsData.forEach(item => {
+        let cardActions = '';
+        if (isLoggedIn) {
+          cardActions = `
+            <div class="absolute top-4 right-4 z-10 flex gap-2">
+              <button onclick="openMapSidebar(${item.id})" class="p-2 bg-yellow-500/20 text-yellow-400 rounded-lg border border-yellow-500/30 hover:bg-yellow-500 hover:text-black transition-all" title="Edit Map">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button onclick="confirmDeleteMap(${item.id})" class="p-2 bg-red-500/20 text-red-400 rounded-lg border border-red-500/30 hover:bg-red-500 hover:text-white transition-all" title="Hapus Map">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        grid.innerHTML += `
+          <div class="group bg-[#07070d] border rounded-2xl overflow-hidden transition-all duration-300 hover:translate-y-[-6px] ${isLoggedIn ? 'border-red-600 hover:border-red-500 shadow-xl shadow-red-950/20' : 'border-[#121222] hover:border-[#2b2b3f] hover:shadow-2xl hover:shadow-red-950/5'} relative flex flex-col justify-between">
+            ${cardActions}
+            <div>
+              <div class="h-44 bg-[#030306] relative overflow-hidden flex items-center justify-center border-b border-[#121222]">
+                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute bottom-4 left-4 bg-[#030306]/90 border border-[#1a1a2e] text-[9px] uppercase font-black tracking-widest px-3 py-1.5 rounded-md text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-map-location-dot"></i> MAP ROBLOX
+                </span>
+              </div>
+              <div class="p-6 space-y-3">
+                <h4 class="text-base font-black text-white leading-snug group-hover:text-red-400 transition-colors uppercase tracking-tight">
+                  ${item.name}
+                </h4>
+                ${item.description ? `<p class="text-xs text-[#8e8e93] leading-relaxed">${item.description}</p>` : ''}
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <button onclick="handleProtectedLink('${item.mapLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk membuka map ini.')" class="w-full flex items-center justify-between bg-[#0b0b14] hover:bg-[#12121e] text-[#cbd5e1] text-[10px] font-black py-3 px-4 rounded-xl border border-[#1c1c2f] transition-all hover:scale-[1.01] tracking-widest uppercase">
+                <span class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+                  Main di Roblox
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-gray-500"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openMapSidebar(mapId = null) {
+      document.getElementById('map-form').reset();
+      document.getElementById('map-form-id').value = '';
+
+      if (mapId) {
+        const item = mapsData.find(m => m.id === mapId);
+        if (item) {
+          document.getElementById('map-page-action-title').innerHTML = `<i class="fa-solid fa-map-location-dot text-amber-500"></i> Edit Map Roblox`;
+          document.getElementById('map-sidebar-submit-btn-text').innerText = "Simpan Perubahan";
+          document.getElementById('map-form-id').value = item.id;
+          document.getElementById('map-form-name').value = item.name;
+          document.getElementById('map-form-desc').value = item.description;
+          document.getElementById('map-form-image').value = item.image || '';
+          document.getElementById('map-form-link').value = item.mapLink || '';
+        }
+      } else {
+        document.getElementById('map-page-action-title').innerHTML = `<i class="fa-solid fa-plus text-amber-500"></i> Tambah Map Roblox`;
+        document.getElementById('map-sidebar-submit-btn-text').innerText = "Terbitkan";
+      }
+
+      showPage('maps-form');
+    }
+
+    function closeMapSidebar() {
+      goHome();
+    }
+
+    async function handleMapFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('map-form-id').value;
+      const name = document.getElementById('map-form-name').value;
+      const description = document.getElementById('map-form-desc').value;
+      const formImg = document.getElementById('map-form-image').value.trim();
+      const mapLink = document.getElementById('map-form-link').value.trim();
+      const image = formImg || 'https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&q=80&w=600';
+
+      if (id) {
+        mapsData = mapsData.map(m => m.id === parseInt(id) ? {
+          id: parseInt(id), name, description, image, mapLink
+        } : m);
+        showNotification("✏️ Map Roblox berhasil diperbarui!");
+      } else {
+        mapsData.unshift({ id: Date.now(), name, description, image, mapLink });
+        showNotification("🚀 Map Roblox baru berhasil ditambahkan!");
+      }
+
+      await saveSiteData();
+      closeMapSidebar();
+      updateUI();
+    }
+
+    function renderRobloxCommunity() {
+      const grid = document.getElementById('robloxcommunity-grid-container');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      if (robloxCommunityData.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center border border-[#121222] rounded-2xl bg-[#07070d]">
+            <i class="fa-solid fa-cubes text-4xl text-[#71717a] mb-3"></i>
+            <p class="text-xs font-bold text-[#71717a] uppercase tracking-widest">Belum ada komunitas Roblox yang dibagikan.</p>
+          </div>
+        `;
+        return;
+      }
+
+      robloxCommunityData.forEach(item => {
+        let cardActions = '';
+        if (isLoggedIn) {
+          cardActions = `
+            <div class="absolute top-4 right-4 z-10 flex gap-2">
+              <button onclick="openRobloxCommunitySidebar(${item.id})" class="p-2 bg-yellow-500/20 text-yellow-400 rounded-lg border border-yellow-500/30 hover:bg-yellow-500 hover:text-black transition-all" title="Edit Komunitas">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button onclick="confirmDeleteRobloxCommunity(${item.id})" class="p-2 bg-red-500/20 text-red-400 rounded-lg border border-red-500/30 hover:bg-red-500 hover:text-white transition-all" title="Hapus Komunitas">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        grid.innerHTML += `
+          <div class="group bg-[#07070d] border rounded-2xl overflow-hidden transition-all duration-300 hover:translate-y-[-6px] ${isLoggedIn ? 'border-red-600 hover:border-red-500 shadow-xl shadow-red-950/20' : 'border-[#121222] hover:border-[#2b2b3f] hover:shadow-2xl hover:shadow-red-950/5'} relative flex flex-col justify-between">
+            ${cardActions}
+            <div>
+              <div class="h-44 bg-[#030306] relative overflow-hidden flex items-center justify-center border-b border-[#121222]">
+                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute bottom-4 left-4 bg-[#030306]/90 border border-[#1a1a2e] text-[9px] uppercase font-black tracking-widest px-3 py-1.5 rounded-md text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-cubes"></i> KOMUNITAS ROBLOX
+                </span>
+              </div>
+              <div class="p-6 space-y-3">
+                <h4 class="text-base font-black text-white leading-snug group-hover:text-red-400 transition-colors uppercase tracking-tight">
+                  ${item.name}
+                </h4>
+                ${item.description ? `<p class="text-xs text-[#8e8e93] leading-relaxed">${item.description}</p>` : ''}
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <button onclick="handleProtectedLink('${item.communityLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk membuka komunitas ini.')" class="w-full flex items-center justify-between bg-[#0b0b14] hover:bg-[#12121e] text-[#cbd5e1] text-[10px] font-black py-3 px-4 rounded-xl border border-[#1c1c2f] transition-all hover:scale-[1.01] tracking-widest uppercase">
+                <span class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+                  Gabung Komunitas
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-gray-500"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openRobloxCommunitySidebar(communityId = null) {
+      document.getElementById('robloxcommunity-form').reset();
+      document.getElementById('robloxcommunity-form-id').value = '';
+
+      if (communityId) {
+        const item = robloxCommunityData.find(c => c.id === communityId);
+        if (item) {
+          document.getElementById('robloxcommunity-page-action-title').innerHTML = `<i class="fa-solid fa-cubes text-amber-500"></i> Edit Komunitas Roblox`;
+          document.getElementById('robloxcommunity-sidebar-submit-btn-text').innerText = "Simpan Perubahan";
+          document.getElementById('robloxcommunity-form-id').value = item.id;
+          document.getElementById('robloxcommunity-form-name').value = item.name;
+          document.getElementById('robloxcommunity-form-desc').value = item.description;
+          document.getElementById('robloxcommunity-form-image').value = item.image || '';
+          document.getElementById('robloxcommunity-form-link').value = item.communityLink || '';
+        }
+      } else {
+        document.getElementById('robloxcommunity-page-action-title').innerHTML = `<i class="fa-solid fa-plus text-amber-500"></i> Tambah Komunitas Roblox`;
+        document.getElementById('robloxcommunity-sidebar-submit-btn-text').innerText = "Terbitkan";
+      }
+
+      showPage('robloxcommunity-form');
+    }
+
+    function closeRobloxCommunitySidebar() {
+      goHome();
+    }
+
+    async function handleRobloxCommunityFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('robloxcommunity-form-id').value;
+      const name = document.getElementById('robloxcommunity-form-name').value;
+      const description = document.getElementById('robloxcommunity-form-desc').value;
+      const formImg = document.getElementById('robloxcommunity-form-image').value.trim();
+      const communityLink = document.getElementById('robloxcommunity-form-link').value.trim();
+      const image = formImg || 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80&w=600';
+
+      if (id) {
+        robloxCommunityData = robloxCommunityData.map(c => c.id === parseInt(id) ? {
+          id: parseInt(id), name, description, image, communityLink
+        } : c);
+        showNotification("✏️ Komunitas Roblox berhasil diperbarui!");
+      } else {
+        robloxCommunityData.unshift({ id: Date.now(), name, description, image, communityLink });
+        showNotification("🚀 Komunitas Roblox baru berhasil ditambahkan!");
+      }
+
+      await saveSiteData();
+      closeRobloxCommunitySidebar();
+      updateUI();
+    }
+
+    // Ambil ID video YouTube dari berbagai bentuk link (watch?v=, youtu.be/, embed/, shorts/)
+    function getYoutubeId(url) {
+      if (!url) return null;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=)([\w-]{11})/,
+        /(?:youtu\.be\/)([\w-]{11})/,
+        /(?:youtube\.com\/embed\/)([\w-]{11})/,
+        /(?:youtube\.com\/shorts\/)([\w-]{11})/
+      ];
+      for (const re of patterns) {
+        const m = url.match(re);
+        if (m) return m[1];
+      }
+      return null;
+    }
+
+    function renderVideoTabs() {
+      const container = document.getElementById('video-tabs-container');
+      if (!container) return;
+      container.innerHTML = '';
+      const tabConfigs = [
+        { id: 'all', label: 'SEMUA', icon: 'fa-table-cells' },
+        { id: 'channel', label: '📺 SUBSCRIBE ', icon: 'fa-user' },
+        { id: 'random', label: '🔀 RANDOM YOUTUBE', icon: 'fa-shuffle' },
+        { id: 'laguvavorit', label: '🎶 LAGU VAVORIT', icon: 'fa-music' },
+        { id: 'lagu', label: '🎶 LAGU', icon: 'fa-music' },
+        { id: 'lagusaatkautelahmengerti', label: '🎶 LAGU SAAT KAU TELAH MENGERTI', icon: 'fa-music' },
+        { id: 'ANIME', label: '📺 ANIME', icon: 'fa-user' }
+      ];
+      tabConfigs.forEach(tab => {
+        const isActive = activeVideoTab === tab.id;
+        container.innerHTML += `
+          <button onclick="switchVideoTab('${tab.id}')" class="flex items-center gap-2 px-5 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${isActive ? 'bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md shadow-red-600/20' : 'bg-[#09090f] hover:bg-[#12121e] text-[#a1a1aa] border border-[#1c1c2f]'}">
+            <i class="fa-solid ${tab.icon} text-xs"></i>
+            ${tab.label}
+          </button>
+        `;
+      });
+    }
+
+    function switchVideoTab(tabId) {
+      activeVideoTab = tabId;
+      renderVideoTabs();
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('videos-grid-container');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const filtered = activeVideoTab === 'all' ? videosData : videosData.filter(v => v.source === activeVideoTab);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center border border-[#121222] rounded-2xl bg-[#07070d]">
+            <i class="fa-brands fa-youtube text-4xl text-[#71717a] mb-3"></i>
+            <p class="text-xs font-bold text-[#71717a] uppercase tracking-widest">Belum ada video dalam kategori ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        let cardActions = '';
+        if (isLoggedIn) {
+          cardActions = `
+            <div class="absolute top-4 right-4 z-20 flex gap-2">
+              <button onclick="openVideoSidebar(${item.id})" class="p-2 bg-yellow-500/20 text-yellow-400 rounded-lg border border-yellow-500/30 hover:bg-yellow-500 hover:text-black transition-all" title="Edit Video">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button onclick="confirmDeleteVideo(${item.id})" class="p-2 bg-red-500/20 text-red-400 rounded-lg border border-red-500/30 hover:bg-red-500 hover:text-white transition-all" title="Hapus Video">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        const ytId = getYoutubeId(item.videoLink);
+        const sourceLabel = item.source === 'channel' ? '📺 SUBSCRIBE' : item.source === 'laguvavorit' ? '🎶 LAGU VAVORIT' : item.source === 'lagu' ? '🎶 LAGU' : item.source === 'lagusaatkautelahmengerti' ? '🎶 LAGU SAAT KAU TELAH MENGERTI' : item.source === 'ANIME' ? '📺 ANIME' : '🔀 RANDOM YOUTUBE';
+
+        // Pakai thumbnail YouTube (bukan embed player) — klik buat buka ke YouTube
+        let playerBlock = '';
+        if (ytId) {
+          playerBlock = `
+            <div onclick="handleProtectedLink('${item.videoLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk menonton video ini.')" class="aspect-video w-full bg-black relative overflow-hidden border-b border-[#121222] block group/play cursor-pointer">
+              <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${item.title}" class="w-full h-full object-cover opacity-80 group-hover/play:opacity-100 group-hover/play:scale-105 transition-all duration-500">
+              <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-red-600/90 flex items-center justify-center shadow-lg group-hover/play:scale-110 group-hover/play:bg-red-600 transition-all">
+                  <i class="fa-solid fa-play text-white text-xl ml-1"></i>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          playerBlock = `
+            <div onclick="handleProtectedLink('${item.videoLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk menonton video ini.')" class="aspect-video w-full bg-black relative overflow-hidden border-b border-[#121222] flex items-center justify-center group/play cursor-pointer">
+              <i class="fa-brands fa-youtube text-5xl text-red-600 group-hover/play:scale-110 transition-transform"></i>
+            </div>
+          `;
+        }
+
+        grid.innerHTML += `
+          <div class="group bg-[#07070d] border rounded-2xl overflow-hidden transition-all duration-300 ${isLoggedIn ? 'border-red-600 hover:border-red-500 shadow-xl shadow-red-950/20' : 'border-[#121222] hover:border-[#2b2b3f] hover:shadow-2xl hover:shadow-red-950/5'} relative flex flex-col justify-between">
+            ${cardActions}
+            <div>
+              ${playerBlock}
+              <div class="p-6 space-y-3">
+                <span class="inline-block bg-[#030306] border border-[#1a1a2e] text-[9px] uppercase font-black tracking-widest px-3 py-1.5 rounded-md text-red-400">
+                  ${sourceLabel}
+                </span>
+                <h4 class="text-base font-black text-white leading-snug uppercase tracking-tight">
+                  ${item.title}
+                </h4>
+                ${item.description ? `<p class="text-xs text-[#8e8e93] leading-relaxed">${item.description}</p>` : ''}
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <button onclick="handleProtectedLink('${item.videoLink.replace(/'/g, "\\'")}', 'Kamu perlu login untuk menonton video ini.')" class="w-full flex items-center justify-between bg-[#0b0b14] hover:bg-[#12121e] text-[#cbd5e1] text-[10px] font-black py-3 px-4 rounded-xl border border-[#1c1c2f] transition-all hover:scale-[1.01] tracking-widest uppercase">
+                <span class="flex items-center gap-2">
+                  <i class="fa-brands fa-youtube text-red-500"></i>
+                  Buka di YouTube
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-gray-500"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openVideoSidebar(videoId = null) {
+      document.getElementById('video-form').reset();
+      document.getElementById('video-form-id').value = '';
+
+      if (videoId) {
+        const item = videosData.find(v => v.id === videoId);
+        if (item) {
+          document.getElementById('video-page-action-title').innerHTML = `<i class="fa-brands fa-youtube text-amber-500"></i> Edit Video`;
+          document.getElementById('video-sidebar-submit-btn-text').innerText = "Simpan Perubahan";
+          document.getElementById('video-form-id').value = item.id;
+          document.getElementById('video-form-title').value = item.title;
+          document.getElementById('video-form-source').value = item.source;
+          document.getElementById('video-form-desc').value = item.description;
+          document.getElementById('video-form-link').value = item.videoLink || '';
+        }
+      } else {
+        document.getElementById('video-page-action-title').innerHTML = `<i class="fa-solid fa-plus text-amber-500"></i> Tambah Video`;
+        document.getElementById('video-sidebar-submit-btn-text').innerText = "Terbitkan";
+      }
+
+      showPage('videos-form');
+    }
+
+    function closeVideoSidebar() {
+      goHome();
+    }
+
+    async function handleVideoFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('video-form-id').value;
+      const title = document.getElementById('video-form-title').value;
+      const source = document.getElementById('video-form-source').value;
+      const description = document.getElementById('video-form-desc').value;
+      const videoLink = document.getElementById('video-form-link').value.trim();
+
+      if (id) {
+        videosData = videosData.map(v => v.id === parseInt(id) ? {
+          id: parseInt(id), title, source, description, videoLink
+        } : v);
+        showNotification("✏️ Video berhasil diperbarui!");
+      } else {
+        videosData.unshift({ id: Date.now(), title, source, description, videoLink });
+        showNotification("🚀 Video baru berhasil ditambahkan!");
+      }
+
+      await saveSiteData();
+      closeVideoSidebar();
+      updateUI();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('category-tabs-container');
+      container.innerHTML = '';
+      const tabConfigs = [
+        { id: 'all', label: 'SEMUA', icon: 'fa-grid-2' },
+        { id: 'script', label: 'SCRIPTS LUA', icon: 'fa-terminal' },
+        { id: 'model', label: 'FREE_MODELS 3D', icon: 'fa-cubes' },
+        { id: 'sistem', label: '📦 FREE SISTEM', icon: 'fa-cubes' },
+        { id: 'plugin', label: '📦 PLUGIN', icon: 'fa-cubes' },
+        { id: 'random', label: '📦 RENDOM', icon: 'fa-compass' },
+        { id: 'kit sistem', label: '📦 KIT SISTEM', icon: 'fa-cubes' },
+        { id: 'FISHINGKIT', label: '🦅 KIT FISHING SYSTEM', icon: 'fa-cubes' },
+        
+      ];
+      tabConfigs.forEach(tab => {
+        const isActive = activeTab === tab.id;
+        container.innerHTML += `
+          <button onclick="switchTab('${tab.id}')" class="flex items-center gap-2 px-5 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${isActive ? 'bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md shadow-red-600/20' : 'bg-[#09090f] hover:bg-[#12121e] text-[#a1a1aa] border border-[#1c1c2f]'}">
+            <i class="fa-solid ${tab.icon === 'fa-grid-2' ? 'fa-table-cells' : tab.icon === 'fa-compass' ? 'fa-compass' : tab.icon === 'fa-terminal' ? 'fa-code' : 'fa-box-open'} text-xs"></i>
+            ${tab.label}
+          </button>
+        `;
+      });
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      renderTabs();
+      renderAssets();
+    }
+
+    function updateUI() {
+      document.getElementById('heroTitle-text').innerText = siteText.heroTitle;
+      document.getElementById('heroSubtitle-text').innerText = "🦁 " + siteText.heroSubtitle;
+      document.getElementById('heroDesc-text').innerText = siteText.heroDesc;
+      document.getElementById('heroBannerTitle-text').innerText = siteText.heroBannerTitle;
+      document.getElementById('tutorialHeading-text').innerText = siteText.tutorialHeading;
+      document.getElementById('tutorialSub-text').innerText = siteText.tutorialSub;
+      document.getElementById('stats-count-info').innerText = assets.length;
+      document.getElementById('stats-totallogin-info').innerText = totalLoginCount;
+      document.getElementById('stats-discord-count-info').innerText = discordCommunities.length;
+      document.getElementById('stats-maps-count-info').innerText = mapsData.length;
+      document.getElementById('stats-robloxcommunity-count-info').innerText = robloxCommunityData.length;
+      document.getElementById('stats-videos-count-info').innerText = videosData.length;
+
+      const statsBannerContainer = document.getElementById('stats-banner-container');
+      if (statsBannerContainer) {
+        statsBannerContainer.innerHTML = BANNER_STATS_INFO_URL ? `
+          <img src="${BANNER_STATS_INFO_URL}" alt="Statistik Dev Center Banner" class="w-full max-h-56 object-cover rounded-2xl border border-[#131322]">
+        ` : '';
+      }
+
+      const authHeaderContainer = document.getElementById('auth-header-container');
+      if (isLoggedIn) {
+        authHeaderContainer.innerHTML = `
+          <div class="flex items-center gap-2 bg-red-950/40 border border-red-500/30 py-1.5 px-3 rounded-xl">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+            <span class="text-[10px] text-red-400 font-black tracking-wider uppercase">🦅 OWNER DEV CENTER 🦅</span>
+          </div>
+          <button onclick="handleLogout()" class="text-[10px] bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white py-1.5 px-3.5 rounded-lg border border-zinc-800 transition-all font-black uppercase tracking-wider">
+            EXIT
+          </button>
+        `;
+      } else if (isVisitorLoggedIn) {
+        authHeaderContainer.innerHTML = `
+          <div class="flex items-center gap-2.5 bg-[#0e0e18] border border-zinc-800 py-1.5 px-3.5 rounded-full">
+            <span class="w-4 h-4 rounded-full bg-zinc-700 flex items-center justify-center font-black text-[9px] text-white">${loggedInVisitorName.charAt(0)}</span>
+            <span class="text-[10px] font-black text-[#cbd5e1] tracking-wider uppercase">${loggedInVisitorName}</span>
+          </div>
+          <button onclick="handleLogout()" class="text-[9px] text-[#71717a] hover:text-red-500 transition-colors uppercase font-bold tracking-wider" title="Log Out Session">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+        `;
+      } else {
+        authHeaderContainer.innerHTML = `
+          <button onclick="toggleModal('visitor-login-modal', true); switchVisitorAuthMode('login')" class="text-[10px] hover:text-white text-[#a1a1aa] py-2 px-4 transition-all font-bold tracking-wider uppercase">
+            Masuk
+          </button>
+          <button onclick="toggleModal('visitor-login-modal', true); switchVisitorAuthMode('register')" class="text-[10px] bg-white hover:bg-zinc-200 text-black py-2 px-4 rounded-lg transition-all font-black tracking-wider uppercase">
+            Daftar
+          </button>
+        `;
+      }
+
+      const floaterContainer = document.getElementById('floater-action-container');
+      floaterContainer.innerHTML = isLoggedIn ? `
+        <button onclick="openSidebar()" class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-amber-500 text-white font-black py-3.5 px-6 rounded-full shadow-2xl shadow-red-600/30 hover:scale-105 active:scale-95 transition-all text-[10px] uppercase tracking-widest">
+          <i class="fa-solid fa-plus"></i>
+          <span>TAMBAH ASET</span>
+        </button>
+      ` : '';
+
+      const editableKeys = ['heroTitle', 'heroSubtitle', 'heroDesc', 'heroBannerTitle', 'tutorialHeading', 'tutorialSub'];
+      editableKeys.forEach(key => {
+        const el = document.getElementById(`${key}-container`);
+        if (el) {
+          if (isLoggedIn) {
+            el.classList.add('editable-active');
+            el.onclick = () => startFieldEdit(key);
+          } else {
+            el.classList.remove('editable-active');
+            el.onclick = null;
+          }
+        }
+      });
+
+      const discordAddBtnContainer = document.getElementById('discord-add-btn-container');
+      if (discordAddBtnContainer) {
+        discordAddBtnContainer.innerHTML = isLoggedIn ? `
+          <button onclick="openDiscordSidebar()" class="flex items-center gap-2 bg-gradient-to-r from-[#5865F2] to-[#7289DA] text-white font-black py-2.5 px-5 rounded-xl shadow-lg shadow-indigo-900/30 hover:scale-105 active:scale-95 transition-all text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-plus"></i>
+            <span>TAMBAH KOMUNITAS</span>
+          </button>
+        ` : '';
+      }
+
+      const mapsAddBtnContainer = document.getElementById('maps-add-btn-container');
+      if (mapsAddBtnContainer) {
+        mapsAddBtnContainer.innerHTML = isLoggedIn ? `
+          <button onclick="openMapSidebar()" class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-amber-500 text-white font-black py-2.5 px-5 rounded-xl shadow-lg shadow-red-900/30 hover:scale-105 active:scale-95 transition-all text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-plus"></i>
+            <span>TAMBAH MAP</span>
+          </button>
+        ` : '';
+      }
+
+      const robloxcommunityAddBtnContainer = document.getElementById('robloxcommunity-add-btn-container');
+      if (robloxcommunityAddBtnContainer) {
+        robloxcommunityAddBtnContainer.innerHTML = isLoggedIn ? `
+          <button onclick="openRobloxCommunitySidebar()" class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-amber-500 text-white font-black py-2.5 px-5 rounded-xl shadow-lg shadow-red-900/30 hover:scale-105 active:scale-95 transition-all text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-plus"></i>
+            <span>TAMBAH KOMUNITAS</span>
+          </button>
+        ` : '';
+      }
+
+      const videosAddBtnContainer = document.getElementById('videos-add-btn-container');
+      if (videosAddBtnContainer) {
+        videosAddBtnContainer.innerHTML = isLoggedIn ? `
+          <button onclick="openVideoSidebar()" class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-amber-500 text-white font-black py-2.5 px-5 rounded-xl shadow-lg shadow-red-900/30 hover:scale-105 active:scale-95 transition-all text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-plus"></i>
+            <span>TAMBAH VIDEO</span>
+          </button>
+        ` : '';
+      }
+
+      renderTabs();
+      renderAssets();
+      renderDiscordCommunities();
+      renderMaps();
+      renderRobloxCommunity();
+      renderVideoTabs();
+      renderVideos();
+    }
+
+    function switchVisitorAuthMode(mode) {
+      const sellHeading = document.getElementById('modal-sell-heading');
+      const sellSubtext = document.getElementById('modal-sell-subtext');
+      if (mode === 'login') {
+        document.getElementById('form-login-pane').classList.remove('hidden');
+        document.getElementById('form-register-pane').classList.add('hidden');
+        sellHeading.innerText = "ALDIAN DEV CENTER marketplace Indonesia.";
+        sellSubtext.innerText = "Platform premium untuk aset Roblox dan layanan GTA SAMP - support jelas dari order sampai delivery.";
+      } else {
+        document.getElementById('form-login-pane').classList.add('hidden');
+        document.getElementById('form-register-pane').classList.remove('hidden');
+        sellHeading.innerText = "Bergabung di ALDIAN DEV CENTER sekarang.";
+        sellSubtext.innerText = "Produk digital dan layanan pengembangan untuk Roblox dan SA:MP - dirancang untuk kreator dan komunitas.";
+      }
+    }
+
+    // Bind ke window buat integrasi onclick HTML
+    window.toggleModal = toggleModal;
+    window.switchVisitorAuthMode = switchVisitorAuthMode;
+    window.handleLogout = handleLogout;
+    window.startFieldEdit = startFieldEdit;
+    window.openSidebar = openSidebar;
+    window.closeSidebar = closeSidebar;
+    window.goHome = goHome;
+    window.navToPage = navToPage;
+    window.showPage = showPage;
+    window.confirmDelete = confirmDelete;
+    window.toggleScriptView = toggleScriptView;
+    window.switchTab = switchTab;
+    window.copyToClipboard = copyToClipboard;
+    window.handleGoogleSignIn = handleGoogleSignIn;
+    window.handleFacebookSignIn = handleFacebookSignIn;
+    window.handleDiscordSignIn = handleDiscordSignIn;
+    window.handleEmailLogin = handleEmailLogin;
+    window.handleEmailRegister = handleEmailRegister;
+    window.handleTerminalAdminSubmit = handleTerminalAdminSubmit;
+    window.handleAssetFormSubmit = handleAssetFormSubmit;
+    window.triggerSecretConsole = triggerSecretConsole;
+    window.openDiscordSidebar = openDiscordSidebar;
+    window.closeDiscordSidebar = closeDiscordSidebar;
+    window.handleDiscordFormSubmit = handleDiscordFormSubmit;
+    window.confirmDeleteDiscord = confirmDeleteDiscord;
+    window.openMapSidebar = openMapSidebar;
+    window.closeMapSidebar = closeMapSidebar;
+    window.handleMapFormSubmit = handleMapFormSubmit;
+    window.confirmDeleteMap = confirmDeleteMap;
+    window.openRobloxCommunitySidebar = openRobloxCommunitySidebar;
+    window.closeRobloxCommunitySidebar = closeRobloxCommunitySidebar;
+    window.handleRobloxCommunityFormSubmit = handleRobloxCommunityFormSubmit;
+    window.confirmDeleteRobloxCommunity = confirmDeleteRobloxCommunity;
+    window.openVideoSidebar = openVideoSidebar;
+    window.closeVideoSidebar = closeVideoSidebar;
+    window.handleVideoFormSubmit = handleVideoFormSubmit;
+    window.confirmDeleteVideo = confirmDeleteVideo;
+    window.switchVideoTab = switchVideoTab;
+
+    // Cek URL rahasia (?akses=...) -> auto sign-in owner pakai email+password Firebase
+    function checkSecretUrlAccess() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const providedKey = params.get('akses');
+        if (providedKey && providedKey === SECRET_OWNER_KEY) {
+          const cleanUrl = window.location.origin + window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+          signInWithEmailAndPassword(auth, OWNER_EMAIL, OWNER_QUICK_PASSWORD)
+            .then(() => showNotification("🔓 Akses Owner via URL Rahasia Berhasil!"))
+            .catch((err) => {
+              console.error('Gagal auto-login owner via URL:', err);
+              showNotification('⚠️ Auto-login owner gagal: ' + translateFirebaseError(err));
+            });
+          return true;
+        }
+      } catch (e) {
+        console.error('Gagal cek URL akses rahasia:', e);
+      }
+      return false;
+    }
+
+    // Pantau status login Firebase Auth secara real-time (Google/Facebook/Email)
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const emailMatch = (user.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase();
+        if (emailMatch) {
+          isLoggedIn = true;
+          isVisitorLoggedIn = false;
+          loggedInVisitorName = "ALDIAN OWNER";
+          playTerminalSound('granted');
+          showNotification("🔓 Owner Terdeteksi! Selamat datang kembali, Aldian. Mode editor visual aktif.");
+        } else {
+          isLoggedIn = false;
+          isVisitorLoggedIn = true;
+          loggedInVisitorName = (user.displayName || (user.email ? user.email.split('@')[0] : 'TAMU')).toUpperCase();
+          showNotification(`👋 Berhasil masuk! Selamat datang di Aldian Dev, ${loggedInVisitorName}`);
+        }
+      } else {
+        isLoggedIn = false;
+        // Kalau tamu login lewat Discord (bukan Firebase Auth), jangan direset di sini
+      }
+      updateUI();
+    });
+
+    // Initialize on load
+    window.onload = async function() {
+      checkSecretUrlAccess();
+      updateUI();
+      // Kalau halaman dibuka/refresh dengan hash tertentu (misal #assets), langsung
+      // tampilkan halaman itu. pushHistory=false biar gak nambah entry history baru.
+      showPage(getPageKeyFromHash(), false);
+    };
+  </script>
+<script>
+const logo=document.getElementById("logoHome");let t;logo.addEventListener("click",e=>{clearTimeout(t);t=setTimeout(()=>navToPage(e,"home"),250)});logo.addEventListener("dblclick",()=>{clearTimeout(t);triggerSecretConsole();});</script>
+</body>
+</html>
